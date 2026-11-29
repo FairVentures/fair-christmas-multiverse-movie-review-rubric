@@ -16,6 +16,12 @@ Three ideas scribbled on the back of an *A Cinderella Christmas Ball* scorecard,
   like they were shot through a glass of champagne.
 - **Who Were We Laughing At?** in the Vibes Check: The Jokes, The Movie, Both, Nobody. Comedy still scores the
   laughs. This says whether the movie meant them.
+- **Printables, built from the rubric:** the Couch Card (one sheet per couch per movie, both sides, room for 6 Judges)
+  and the Cheat Sheet (every category's guide on one page). Linked from the Ballot Box. Phones down, pencils up.
+  The check now fails any version that ships without them.
+
+### Retired
+- The Google Doc rubric, at v5.2. This repo, the Ballot Box and the printables replace it.
 
 ### Why it's a MINOR
 - The filters and the laughs went into the Vibes Check, so no score moves and 6.0.0 ballots compare directly with

@@ -16,14 +16,16 @@ That's it. Your idea gets written up as an issue here, and you get the credit in
 1. Open an issue with the **📜 Propose an Amendment** form, or jump straight to a pull request.
 2. Edit [`rubric/rubric.yaml`](rubric/rubric.yaml). It's the only rubric file you edit by hand.
 3. Bump `version` in `rubric.yaml` (see the rules below) and add an entry at the top of [CHANGELOG.md](CHANGELOG.md).
-4. Rebuild the readable rubric:
+4. Rebuild the readable rubric and the printables:
    ```sh
-   pip install pyyaml jsonschema
+   pip install pyyaml jsonschema playwright
    python scripts/build_rubric.py
+   python scripts/build_printable.py      # needs Chrome; add --chrome PATH if Playwright can't find it
    ```
 5. Credit the idea in [HALL_OF_ELVES.md](HALL_OF_ELVES.md), whichever door it came through.
-6. Open the pull request. A check runs on every change and fails if `rubric.yaml` breaks the rules or the built files
-   are out of date.
+6. Open the pull request. A check runs on every change and fails if `rubric.yaml` breaks the rules, or the built
+   files or printables are out of date. (Can't run Chrome? Say so in the pull request and the Keeper will build the
+   printables.)
 
 ## 🔢 Versioning (SemVer)
 
@@ -49,7 +51,8 @@ so a MAJOR change never breaks old scores.
 ## 🚀 Releases
 
 1. The Keeper merges the change and tags the release (for example `v6.1.0`).
-2. The living rubric doc, the ballot page and the printables get updated to match.
+2. The Ballot Box gets the new version, and its Print links point at the new printables. (The old Google Doc retired
+   at v5.2. This repo is the rubric now.)
 
 ## 🔒 What lives where
 

@@ -25,7 +25,8 @@ Want to change the rules? Every Judge can. See [CONTRIBUTING.md](CONTRIBUTING.md
 - [`rubric/history/`](rubric/history/)
   → Frozen past versions, plus the scoring rules that keep old verdicts fair.
 - [`printables/`](printables/)
-  → Printouts for each version.
+  → Printouts for each version. From v6.1.0 on: the **Couch Card** (one sheet per couch per movie, room for 6
+  Judges) and the **Cheat Sheet** (every category's guide on one page). Phones down, pencils up.
 - [`CHANGELOG.md`](CHANGELOG.md) and [`HALL_OF_ELVES.md`](HALL_OF_ELVES.md)
   → What changed, and who to thank (or blame).
 
