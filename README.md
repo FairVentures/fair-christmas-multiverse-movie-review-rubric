@@ -7,7 +7,7 @@ Infinite Hallmark violations.
 This repository contains the canonical scoring system used to review,
 roast, and lovingly catalog Christmas movies across the **Fair Christmas Multiverse™**.
 
-**Current version: [v6.0.0 · The Communal Edition](rubric/RUBRIC.md)**
+**Current version: [v6.1.0 · The Communal Edition](rubric/RUBRIC.md)**
 
 ## How to play 🛋️
 1. Pick a Christmas movie. The worse the title, the better.

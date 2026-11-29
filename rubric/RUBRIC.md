@@ -1,6 +1,6 @@
 # 🎄 THE Official Watch-A-Long Rubric
 
-**v6.0.0 · The Communal Edition**
+**v6.1.0 · The Communal Edition**
 
 *One Movie. Two Opinions. No Survivors.*
 
@@ -150,6 +150,7 @@
 ☐ Small town has suspiciously high number of bakeries  
 ☐ Someone says “I forgot what really matters”  
 ☐ Child delivers wisdom like a 900-year-old monk  
+☐ The “small town” folks are written to look stupid  
 ☐ **Tonight's Violation (write-in):** ______________________________ (+1)
 
 *Once 3 different Judges have written in the same violation, it joins the official list.*
@@ -174,6 +175,12 @@
 
 **Town Reuse Suspicion Level**  
 ☐ Low ☐ Medium ☐ Same Town As Last Movie
+
+**Filter Check** *(pick any)*  
+☐ Gold Filter ☐ Face Softening ☐ Unfiltered
+
+**Who Were We Laughing At?**  
+☐ The Jokes ☐ The Movie ☐ Both ☐ Nobody
 
 ## 🏁 FINAL SCORES *(each Judge)*
 

@@ -1,5 +1,5 @@
 {
-  "version": "6.0.0",
+  "version": "6.1.0",
   "edition": "The Communal Edition",
   "title": "THE Official Watch-A-Long Rubric",
   "tagline": "One Movie. Two Opinions. No Survivors.",
@@ -237,6 +237,10 @@
       {
         "id": "child_monk",
         "text": "Child delivers wisdom like a 900-year-old monk"
+      },
+      {
+        "id": "small_town_dopes",
+        "text": "The “small town” folks are written to look stupid"
       }
     ],
     "write_in": {
@@ -293,6 +297,27 @@
           "Low",
           "Medium",
           "Same Town As Last Movie"
+        ]
+      },
+      {
+        "id": "filter_check",
+        "question": "Filter Check",
+        "multiple": true,
+        "options": [
+          "Gold Filter",
+          "Face Softening",
+          "Unfiltered"
+        ]
+      },
+      {
+        "id": "laughing_at",
+        "question": "Who Were We Laughing At?",
+        "multiple": false,
+        "options": [
+          "The Jokes",
+          "The Movie",
+          "Both",
+          "Nobody"
         ]
       }
     ]
