@@ -1,9 +1,14 @@
 # Scoring rules for past versions, so old ballots keep their verdicts.
 # The current version's rules come from rubric/rubric.yaml.
 #
-# The 2025 season (v2 to v5.1) is judged on one curve: the v5.1 tiers on a
-# 125-point scale. The original v2 and v4 cutoffs weren't saved, and v3's
-# (110 / 90 / 70) were replaced before the season ended.
+# The 2025 season (v2 to v5.1) is judged on one curve: the cutoffs printed on the
+# v4.3 to v5.1 cards (100 / 80 / 60). The original v2 cutoffs weren't saved, and
+# v3's (110 / 90 / 70) were replaced before the season ended.
+#
+# From v4.0 on, every card had 13 categories (130 points + 5 chaos = 135), even
+# though the cards said "out of 120 / 125". Those versions use 135 here, so their
+# percentages line up with today's ballots. The cutoffs stay as printed, so every
+# verdict someone ticked on paper still stands.
 
 versions:
   "2.0.0":
@@ -15,12 +20,20 @@ versions:
     final_max: 125
     tiers: { classic: 100, wait: 80, background: 60 }
   "4.0.0":
-    note: Chaos list grew to 9 items.
-    final_max: 125
+    note: 13 categories and 9 chaos items. No version number on the card.
+    final_max: 135
+    tiers: { classic: 100, wait: 80, background: 60 }
+  "4.3.0":
+    note: Found on paper. First card with its version printed in the footer.
+    final_max: 135
+    tiers: { classic: 100, wait: 80, background: 60 }
+  "5.0.0":
+    note: Found on paper. The Fair Christmas Multiverse, THE Official Watch-A-Long Rubric.
+    final_max: 135
     tiers: { classic: 100, wait: 80, background: 60 }
   "5.1.0":
-    note: THE Official Watch-A-Long Rubric. 13 categories, but the totals still said 120 / 125.
-    final_max: 125
+    note: Two-column print layout. 13 categories, but the totals still said 120 / 125.
+    final_max: 135
     tiers: { classic: 100, wait: 80, background: 60 }
   "5.2.0":
     note: Math fixed. 130 base + 5 chaos.
