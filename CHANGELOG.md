@@ -4,7 +4,8 @@ Every version of THE Official Watch-A-Long Rubric. Newest first.
 
 The rubric uses [Semantic Versioning](https://semver.org/) from v6.0.0 on (the rules are in
 [CONTRIBUTING.md](CONTRIBUTING.md)). Versions before that were numbered by vibes, so they're listed here
-with their closest SemVer number. Their dates come from file timestamps and the 2025 score log.
+with their closest SemVer number. Their dates come from file timestamps, the 2025 score log, and the
+paper scorecards from the 2025 season (the first date each version shows up on one).
 
 ## [6.0.0] - 2026-11-29 · The Communal Edition
 
@@ -37,22 +38,49 @@ The Multiverse goes communal: any number of Judges, any number of crews, each on
 ### Added
 - The chaos rule says it out loud: one count per movie, added to both scores.
 
-## [5.1.0] - 2025-12-14
+## [5.1.0] - 2025-12-27
 
 ### Changed
-- Rebranded as **THE Official Watch-A-Long Rubric**. *One Movie. Two Opinions. No Survivors.*
-- Renamed the verdict tiers: Certified Cozy Classic™, Wait…That Was Actually Good?, Background While Wrapping,
-  and Coal, But Festive Coal.
+- A two-column print layout: the whole rubric fits on five pages instead of seven.
+
+## [5.0.0] - 2025-12-24
+
+*Found on paper.*
+
+### Changed
+- Rebranded from "Fair Christmas Movie Reviews" to **The Fair Christmas Multiverse**, home of
+  **THE Official Watch-A-Long Rubric**.
+- Sharper bands: Plot Line's 1–3 became "A sequence of events. Narrative optional." and Overall Movie Quality's
+  became "Held together by wishful thinking and seasonal goodwill."
 
 ### Added
-- **Believability / Logic Tolerance**, the 13th category. (The totals forgot to update. See 5.2.0.)
-- Most Unhinged Moment, Hot Takes, and the Vibes Check.
+- Lifetime joins the platform list. (On the v4.3 card, someone had to write it in by hand.)
+
+## [4.3.0] - 2025-12-23
+
+*Found on paper. Versions 4.1 and 4.2 remain at large.*
+
+### Added
+- The version number, printed in the footer of every page. Lesson learned.
+- Point ranges on the verdict tiers: 100–125, 80–99, 60–80 and under 60. (Yes, 80 was in two tiers. See 5.2.0.)
+
+### Changed
+- Reworded bands: Believability's 4–6 became "A little nonsense, but we rolled with it," Plot Line's became
+  "Paint By Numbers, but it Works!" and Comedy's 1–3 became "We waited to laugh. It never came."
 
 ## [4.0.0] - 2025-12-14
 
+*Recovered from a paper scorecard with no version number on it.*
+
 ### Added
+- **Believability / Logic Tolerance**, the 13th category. (The totals forgot to update. See 5.2.0.)
 - The chaos list grew to 9: too many bakeries, "I forgot what really matters," and the child who delivers wisdom
-  like a 900-year-old monk. *(This version's document wasn't kept.)*
+  like a 900-year-old monk.
+- Most Unhinged Moment, Hot Takes, and the Vibes Check.
+
+### Changed
+- Renamed the verdict tiers: Certified Cozy Classic™, Wait…That Was Actually Good?, Background While Wrapping,
+  and Coal, But Festive Coal.
 
 ## [3.0.0] - 2025-12-14
 
