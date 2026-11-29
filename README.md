@@ -7,18 +7,33 @@ Infinite Hallmark violations.
 This repository contains the canonical scoring system used to review,
 roast, and lovingly catalog Christmas movies across the **Fair Christmas Multiverse™**.
 
+**Current version: [v6.0.0 · The Communal Edition](rubric/RUBRIC.md)**
+
+## How to play 🛋️
+1. Pick a Christmas movie. The worse the title, the better.
+2. Gather your crew on your own couch. Any number of Judges is fine.
+3. Score it together on the ballot page (invite-only; ask John).
+4. Argue about it. That part isn't optional.
+
+Want to change the rules? Every Judge can. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## What lives here
-- `rubric/Fair Christmas Movie Review Rubric {version}.md`  
-  → The current canonical rubric (always up to date)
+- [`rubric/rubric.yaml`](rubric/rubric.yaml)
+  → The source of truth. Edit this one.
+- [`rubric/RUBRIC.md`](rubric/RUBRIC.md) and `rubric/rubric.json`
+  → Built from `rubric.yaml`, for humans and for the ballot page.
+- [`rubric/history/`](rubric/history/)
+  → Frozen past versions, plus the scoring rules that keep old verdicts fair.
+- [`printables/`](printables/)
+  → Printouts for each version.
+- [`CHANGELOG.md`](CHANGELOG.md) and [`HALL_OF_ELVES.md`](HALL_OF_ELVES.md)
+  → What changed, and who to thank (or blame).
 
-- `rubric/versions/`  
-  → Frozen historical versions (e.g. v5.1)
+Scores live in a separate, private Ledger, so nobody's hot takes end up on the internet.
 
-- `printable templates/`  
-  → Blank scorecards and completed-review templates
-
-- `reviews/{Year}`  
-  → One markdown file per movie, per year
+## Versioning
+The rubric follows [Semantic Versioning](https://semver.org/): MAJOR when scores stop being directly comparable,
+MINOR when something gets added, PATCH for words and polish. Details in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Philosophy
 This project does not punish movies for being bad.

@@ -1,0 +1,240 @@
+# THE Official Watch-A-Long Rubric: the single source of truth.
+#
+# Edit THIS file to change the rubric, then run:
+#     python scripts/build_rubric.py
+# That rebuilds rubric/RUBRIC.md and rubric/rubric.json. CI fails if you forget.
+# Version rules (SemVer) live in CONTRIBUTING.md.
+
+version: 6.0.0
+edition: The Communal Edition
+title: THE Official Watch-A-Long Rubric
+tagline: One Movie. Two Opinions. No Survivors.
+
+# Filled in once per couch (one Viewing = one crew, one movie, one night).
+movie_info:
+  platforms:
+    - Netflix
+    - Hallmark
+    - Lifetime
+    - Hulu
+    - Prime
+    - "Some App We've Never Heard Of"
+  beverages:
+    - "No"
+    - "Yes"
+    - Mandatory
+    - Emotionally Required
+    - "We Should Not Have Started Drinking This Early"
+
+# Every category is scored 1 to 10 by every Judge.
+scale:
+  min: 1
+  max: 10
+  title: UNIVERSAL SCORING GUIDE (Burn This Into Your Soul)
+  bands:
+    - range: [1, 3]
+      label: Actively painful.
+      detail: You are considering checking your phone. This movie is hostile.
+    - range: [4, 6]
+      label: Acceptable background noise.
+      detail: You could fold laundry to this and lose nothing.
+    - range: [7, 10]
+      label: Shockingly delightful.
+      detail: You are alert. You are smiling. You are afraid of how much you like it.
+
+# Order here is the order on the ballot and the printout.
+# bands: what 1-3, 4-6 and 7-10 mean for this category.
+categories:
+  - id: title_originality
+    emoji: "✨"
+    name: ORIGINALITY OF MOVIE TITLE
+    question: How unhinged or creative is the name itself?
+    bands:
+      - "“A Christmas Something.”"
+      - Slightly festive Mad Lib.
+      - Bold. Chaotic. Memorable.
+
+  - id: christmas_spirit
+    emoji: "🎄"
+    name: CHRISTMAS SPIRIT
+    question: Is Christmas essential to the plot?
+    bands:
+      - Could be any holiday. Or none.
+      - Decorations doing most of the work.
+      - Christmas is the main character.
+
+  - id: setting
+    emoji: "🏡"
+    name: SETTING
+    question: Would we want to be there?
+    bands:
+      - Grim. Cold. Why does anyone live here?
+      - Pleasant but generic.
+      - I would move here tomorrow and ruin my career.
+
+  - id: cinematography
+    emoji: "🎥"
+    name: CINEMATOGRAPHY
+    question: How does it look?
+    bands:
+      - Flat lighting. Looks like a conference room.
+      - Fine. A few nice shots snuck in.
+      - Warm, cozy, visually intentional. Candles understood the assignment.
+
+  - id: cast
+    emoji: "👥"
+    name: CAST
+    question: Are the characters enjoyable and memorable?
+    bands:
+      - Names forgotten instantly.
+      - Fine. Some personality sneaks through.
+      - We are emotionally attached now.
+
+  - id: acting
+    emoji: "🎭"
+    name: QUALITY OF ACTING
+    question: Do we believe these people are humans?
+    bands:
+      - Wooden. No chemistry. Eye contact optional.
+      - Uneven. One actor is trying *very hard*.
+      - Charming. We forgive everything.
+
+  - id: joy
+    emoji: "😊"
+    name: LEVEL OF JOY
+    question: How did this movie make us feel?
+    bands:
+      - Fatigued. Confused. Slightly mad.
+      - Mildly pleasant.
+      - Genuinely happy. Alarmingly so.
+
+  - id: plot
+    emoji: "🧩"
+    name: PLOT LINE
+    question: Is there an actual story?
+    bands:
+      - A sequence of events. Narrative optional.
+      - Paint By Numbers, but it Works!
+      - Clear, engaging, occasionally surprising.
+
+  - id: believability
+    emoji: "🌀"
+    name: BELIEVABILITY / LOGIC TOLERANCE
+    question: How much nonsense were we asked to accept?
+    bands:
+      - Time, money, and reality have no meaning.
+      - A little nonsense, but we rolled with it.
+      - Shockingly coherent for this genre.
+
+  - id: rewatchability
+    emoji: "🔁"
+    name: REWATCHABILITY
+    question: Would we ever choose this again?
+    bands:
+      - Absolutely not.
+      - Maybe as background.
+      - Added to the rotation.
+
+  - id: cozy
+    emoji: "🧣"
+    name: COZY FACTOR
+    question: How comforting is this movie?
+    bands:
+      - Stressful. Loud. Why is there conflict?
+      - Some cozy moments.
+      - Blanket energy. Hot cocoa approved.
+
+  - id: comedy
+    emoji: "😂"
+    name: COMEDY
+    question: Did it actually make us laugh?
+    bands:
+      - We waited to laugh. It never came.
+      - One or two real laughs.
+      - Multiple laughs. Maybe rewound a joke.
+
+  - id: overall_quality
+    emoji: "🧠"
+    name: OVERALL MOVIE QUALITY
+    question: Does this feel competently made?
+    bands:
+      - Held together by wishful thinking and seasonal goodwill.
+      - Technically a movie.
+      - Wait… this is actually good?
+
+# Checked once per couch. The bonus is added to every Judge on that couch.
+chaos:
+  name: THE HALLMARK MULTIVERSE VIOLATIONS™
+  points_each: 1
+  cap: 5
+  scope: viewing
+  violations:
+    - id: big_city_job
+      text: Big-city job abandoned for Christmas
+    - id: fake_snow
+      text: Fake snow budget was clearly $14
+    - id: actor_deserved_better
+      text: One actor deserved **significantly** better
+    - id: christmas_miracle
+      text: A Christmas miracle solved everything
+    - id: career_pivot
+      text: Career pivot with zero consequences
+    - id: plot_stolen
+      text: Plot was clearly stolen from another movie
+    - id: too_many_bakeries
+      text: Small town has suspiciously high number of bakeries
+    - id: forgot_what_matters
+      text: Someone says “I forgot what really matters”
+    - id: child_monk
+      text: Child delivers wisdom like a 900-year-old monk
+  write_in:
+    enabled: true
+    label: "Tonight's Violation (write-in)"
+    counts_toward_chaos: true
+    # A write-in that this many different Judges have logged gets promoted
+    # to the official list in the next MINOR release.
+    promotion_threshold_judges: 3
+
+# Each Judge writes their own.
+judge_notes:
+  - id: unhinged
+    emoji: "🔔"
+    name: MOST UNHINGED MOMENT
+    prompt: One sentence. No context. No mercy.
+  - id: hot_take
+    emoji: "📝"
+    name: HOT TAKES
+    prompt: Rants, praise, grudges, conspiracy theories.
+
+# Answered once per couch. Optional.
+vibes:
+  title: OPTIONAL FINAL QUESTIONS (Vibes Check)
+  questions:
+    - id: rewatch
+      question: Would we watch this again on purpose?
+      multiple: false
+      options: ["Yes", "Maybe", "Only if trapped", "Call the police"]
+    - id: lead_energy
+      question: Lead Energy
+      multiple: true
+      options: ["Charming", "Confusing", "Needs Jail", "Shockingly Hot"]
+    - id: town_reuse
+      question: Town Reuse Suspicion Level
+      multiple: false
+      options: ["Low", "Medium", "Same Town As Last Movie"]
+
+# Per-Judge Final Score = sum of categories + the couch's Chaos Bonus.
+# min = the lowest Final Score that earns the tier. Highest tier first.
+verdicts:
+  - name: Certified Cozy Classic™
+    min: 108
+    motto: This movie understood the assignment and brought snacks.
+  - name: Wait…That Was Actually Good?
+    min: 86
+    motto: Exceeded expectations. Better than it had any right to be.
+  - name: Background While Wrapping
+    min: 65
+    motto: You missed 20 minutes and lost nothing.
+  - name: Coal, But Festive Coal
+    min: 0
+    motto: Not good…but still technically Christmas.
