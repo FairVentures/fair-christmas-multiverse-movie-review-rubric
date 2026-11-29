@@ -7,6 +7,31 @@ The rubric uses [Semantic Versioning](https://semver.org/) from v6.0.0 on (the r
 with their closest SemVer number. Their dates come from file timestamps, the 2025 score log, and the
 paper scorecards from the 2025 season (the first date each version shows up on one).
 
+## [6.1.0] - 2026-11-29 · The Back-of-the-Scorecard Amendments
+
+Three ideas scribbled on the back of an *A Cinderella Christmas Ball* scorecard, now canon.
+
+### Added
+- **A 10th violation:** The “small town” folks are written to look stupid. (Chaos is still capped at +5.)
+- **Filter Check** in the Vibes Check (pick any): Gold Filter, Face Softening, Unfiltered. For movies that look
+  like they were shot through a glass of champagne.
+- **Who Were We Laughing At?** in the Vibes Check: The Jokes, The Movie, Both, Nobody. Comedy still scores the
+  laughs. This says whether the movie meant them.
+- **Printables, built from the rubric:** the Couch Card (one sheet per couch per movie, both sides, room for 6 Judges)
+  and the Cheat Sheet (every category's guide on one page). Linked from the Ballot Box. Phones down, pencils up.
+  The check now fails any version that ships without them.
+
+### Retired
+- The Google Doc rubric, at v5.2. This repo, the Ballot Box and the printables replace it.
+
+### Why it's a MINOR
+- The filters and the laughs went into the Vibes Check, so no score moves and 6.0.0 ballots compare directly with
+  6.1.0 ones. (Nearly every one of these movies has a gold filter. As a violation it would be a free +1.)
+- Splitting Comedy into two categories would have changed the max, which is a MAJOR for the Multiverse Council.
+
+### Unchanged
+- The same 13 categories, 135-point max and verdict tiers (108 / 86 / 65).
+
 ## [6.0.0] - 2026-11-29 · The Communal Edition
 
 The Multiverse goes communal: any number of Judges, any number of crews, each on their own couch.

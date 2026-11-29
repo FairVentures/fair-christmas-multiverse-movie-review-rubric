@@ -2,10 +2,14 @@
 """Build and check THE Official Watch-A-Long Rubric.
 
     python scripts/build_rubric.py          # validate rubric.yaml, rebuild RUBRIC.md + rubric.json
-    python scripts/build_rubric.py --check  # validate, and fail if the built files are out of date (CI)
+    python scripts/build_rubric.py --check  # validate, and fail if the built files or printables are out of date (CI)
+
+The printables (Couch Card + Cheat Sheet) have their own builder, since it needs Chrome:
+    python scripts/build_printable.py
 
 Needs: pip install pyyaml jsonschema
 """
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -20,6 +24,7 @@ HISTORY = ROOT / "rubric" / "history" / "scoring.yaml"
 CHANGELOG = ROOT / "CHANGELOG.md"
 OUT_MD = ROOT / "rubric" / "RUBRIC.md"
 OUT_JSON = ROOT / "rubric" / "rubric.json"
+PRINTABLES = ROOT / "printables"
 
 
 class RubricError(Exception):
@@ -207,6 +212,20 @@ def render_json(rubric):
     return json.dumps(data, ensure_ascii=False, indent=2) + "\n"
 
 
+def printables_problem(rubric, json_text):
+    """Every version ships a Couch Card and a Cheat Sheet built from its own rubric.json."""
+    v = rubric["version"]
+    folder = PRINTABLES / f"v{v}"
+    missing = [f"printables/v{v}/{n}" for n in (f"couch-card-v{v}.pdf", f"cheat-sheet-v{v}.pdf", "built-from.txt")
+               if not (folder / n).exists()]
+    if missing:
+        return "missing: " + ", ".join(missing)
+    want = f"rubric.json sha256 {hashlib.sha256(json_text.encode('utf-8')).hexdigest()}"
+    if (folder / "built-from.txt").read_text(encoding="utf-8").strip() != want:
+        return f"printables/v{v} were built from a different rubric.json"
+    return None
+
+
 def main(argv):
     check = "--check" in argv
     try:
@@ -224,12 +243,19 @@ def main(argv):
             for p in stale:
                 print(f"   - {p}")
             return 1
-        print(f"✅ Rubric v{rubric['version']} checks out, and the built files are up to date.")
+        problem = printables_problem(rubric, built[OUT_JSON])
+        if problem:
+            print(f"❌ The printables are out of date ({problem}).")
+            print("   Run `python scripts/build_printable.py` (needs Chrome) and commit printables/.")
+            return 1
+        print(f"✅ Rubric v{rubric['version']} checks out, and the built files and printables are up to date.")
         return 0
     for path, text in built.items():
         path.write_text(text, encoding="utf-8")
         print(f"built {path.relative_to(ROOT)}")
     print(f"✅ Rubric v{rubric['version']} ({totals(rubric)['final_max']} points max)")
+    if printables_problem(rubric, built[OUT_JSON]):
+        print("🖨️  Next: python scripts/build_printable.py, so the Couch Card and Cheat Sheet match.")
     return 0
 
 
