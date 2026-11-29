@@ -1,0 +1,57 @@
+# Contributing to the Multiverse 🎄
+
+Every Judge can change the rubric. That's the whole point. There are just two doors into the same room.
+
+## 🛋️ The Couch door (no GitHub needed)
+
+Got an idea mid-movie? A new violation, a category that isn't pulling its weight, a joke that needs punching up?
+
+- Use **Propose an Amendment** on the ballot page, or
+- tell the Keeper of the Canon (John).
+
+That's it. Your idea gets written up as an issue here, and you get the credit in the [Hall of Elves](HALL_OF_ELVES.md).
+
+## 🧝 The Workshop door (for the git-inclined)
+
+1. Open an issue with the **📜 Propose an Amendment** form, or jump straight to a pull request.
+2. Edit [`rubric/rubric.yaml`](rubric/rubric.yaml). It's the only rubric file you edit by hand.
+3. Bump `version` in `rubric.yaml` (see the rules below) and add an entry at the top of [CHANGELOG.md](CHANGELOG.md).
+4. Rebuild the readable rubric:
+   ```sh
+   pip install pyyaml jsonschema
+   python scripts/build_rubric.py
+   ```
+5. Credit the idea in [HALL_OF_ELVES.md](HALL_OF_ELVES.md), whichever door it came through.
+6. Open the pull request. A check runs on every change and fails if `rubric.yaml` breaks the rules or the built files
+   are out of date.
+
+## 🔢 Versioning (SemVer)
+
+The version tells you one thing: **can scores from two versions be compared directly?**
+
+| Bump | When | Examples |
+| :-- | :-- | :-- |
+| **MAJOR** (6.x.x → 7.0.0) | Old and new scores aren't directly comparable, or the ballot changes shape | Adding or removing a category, changing the 1–10 scale, changing how chaos is counted, changing the tiers |
+| **MINOR** (6.0.x → 6.1.0) | Something added that doesn't change old scores | A new violation (still capped at +5), a new Vibes question, a new platform or beverage option |
+| **PATCH** (6.0.0 → 6.0.1) | Words and polish | Jokes, typos, rewording a band description without changing what it means |
+
+Every ballot records the version it was scored on, and the Leaderboard compares movies by percent of the max score,
+so a MAJOR change never breaks old scores.
+
+## 🗳️ How a change becomes canon
+
+- **PATCH and MINOR:** the Keeper of the Canon reviews and merges.
+- **MAJOR:** goes to the **Multiverse Council**. Every Judge gets one vote, and there's no limit on Judges. It passes
+  with a majority of the votes cast. Voting stays open for a week.
+- **Write-in violations promote themselves:** once 3 different Judges have written in the same "Tonight's Violation,"
+  it joins the official list in the next MINOR release.
+
+## 🚀 Releases
+
+1. The Keeper merges the change and tags the release (for example `v6.1.0`).
+2. The living rubric doc, the ballot page and the printables get updated to match.
+
+## 🔒 What lives where
+
+This repo is public and holds only the rubric. Scores, Judges' names and hot takes live in a separate, private Ledger.
+Please don't put anyone's scores or full names here.

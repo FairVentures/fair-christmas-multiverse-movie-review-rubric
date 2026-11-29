@@ -1,0 +1,11 @@
+# 🧝 Hall of Elves
+
+Everyone who shaped the rubric, whichever door their idea came through. First names or handles only, with their OK.
+
+| Version | What changed | Proposed by |
+| :-- | :-- | :-- |
+| 6.0.0 | The Communal Edition: any number of Judges and crews, Tonight's Violation, SemVer | John & Christina |
+| 5.2.0 | The math department returned from its small-town sabbatical | John & Christina |
+| 1.0.0 – 5.1.0 | Founded the Fair Christmas Multiverse™ | John & Christina |
+
+*Your name goes here next.* 🎄

@@ -1,0 +1,48 @@
+name: 📜 Propose an Amendment
+description: Suggest a change to the rubric. Every Judge can.
+title: "Amendment: "
+labels: ["amendment"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for making the Multiverse better. 🎄 Small changes get merged by the Keeper of the Canon;
+        big ones (MAJOR) go to a Council vote, where every Judge gets one vote.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of change?
+      options:
+        - A new Hallmark Multiverse Violation
+        - Add, remove, or rename a category
+        - Change the scoring (scale, chaos, verdict tiers)
+        - Wording, jokes, or layout
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: The proposal
+      description: What should change? Exact wording is welcome.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why the Multiverse needs this
+      description: The movie that inspired it is extra credit.
+  - type: dropdown
+    id: semver
+    attributes:
+      label: Best guess at the version bump
+      options:
+        - "No idea (the Keeper will decide)"
+        - "PATCH: words and polish"
+        - "MINOR: adds something, old scores unchanged"
+        - "MAJOR: old and new scores aren't directly comparable"
+  - type: input
+    id: credit
+    attributes:
+      label: How should the Hall of Elves credit you?
+      description: First name or handle.

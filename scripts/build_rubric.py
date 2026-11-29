@@ -1,0 +1,237 @@
+#!/usr/bin/env python3
+"""Build and check THE Official Watch-A-Long Rubric.
+
+    python scripts/build_rubric.py          # validate rubric.yaml, rebuild RUBRIC.md + rubric.json
+    python scripts/build_rubric.py --check  # validate, and fail if the built files are out of date (CI)
+
+Needs: pip install pyyaml jsonschema
+"""
+import json
+import sys
+from pathlib import Path
+
+import yaml
+from jsonschema import Draft202012Validator
+
+ROOT = Path(__file__).resolve().parent.parent
+RUBRIC_YAML = ROOT / "rubric" / "rubric.yaml"
+SCHEMA = ROOT / "schema" / "rubric.schema.json"
+HISTORY = ROOT / "rubric" / "history" / "scoring.yaml"
+CHANGELOG = ROOT / "CHANGELOG.md"
+OUT_MD = ROOT / "rubric" / "RUBRIC.md"
+OUT_JSON = ROOT / "rubric" / "rubric.json"
+
+
+class RubricError(Exception):
+    pass
+
+
+def load_yaml(path):
+    with open(path, encoding="utf-8") as f:
+        return yaml.safe_load(f)
+
+
+def validate(rubric):
+    problems = [f"{'/'.join(map(str, e.path)) or '(top)'}: {e.message}"
+                for e in Draft202012Validator(load_yaml_json(SCHEMA)).iter_errors(rubric)]
+    if problems:
+        raise RubricError("rubric.yaml doesn't match the schema:\n  - " + "\n  - ".join(problems))
+
+    def unique(kind, ids):
+        dupes = sorted({i for i in ids if ids.count(i) > 1})
+        if dupes:
+            problems.append(f"duplicate {kind} ids: {', '.join(dupes)}")
+
+    unique("category", [c["id"] for c in rubric["categories"]])
+    unique("violation", [v["id"] for v in rubric["chaos"]["violations"]])
+    unique("judge note", [n["id"] for n in rubric["judge_notes"]])
+    unique("vibes", [q["id"] for q in rubric["vibes"]["questions"]])
+
+    scale = rubric["scale"]
+    expected = scale["min"]
+    for band in scale["bands"]:
+        lo, hi = band["range"]
+        if lo != expected or hi < lo:
+            problems.append(f"scale bands must run from {scale['min']} to {scale['max']} with no gaps "
+                            f"(problem at {band['range']})")
+            break
+        expected = hi + 1
+    else:
+        if expected - 1 != scale["max"]:
+            problems.append(f"scale bands stop at {expected - 1}, but the scale max is {scale['max']}")
+
+    for c in rubric["categories"]:
+        if len(c["bands"]) != len(scale["bands"]):
+            problems.append(f"category {c['id']} has {len(c['bands'])} band descriptions; "
+                            f"the scale has {len(scale['bands'])} bands")
+
+    final_max = totals(rubric)["final_max"]
+    mins = [v["min"] for v in rubric["verdicts"]]
+    if mins != sorted(mins, reverse=True) or len(set(mins)) != len(mins):
+        problems.append("verdicts must be listed highest first, each with a lower min than the one above")
+    if mins[-1] != 0:
+        problems.append("the last verdict must have min: 0, so every score gets a verdict")
+    if mins[0] > final_max:
+        problems.append(f"the top verdict needs {mins[0]}, but the most anyone can score is {final_max}")
+
+    changelog = CHANGELOG.read_text(encoding="utf-8") if CHANGELOG.exists() else ""
+    if f"## [{rubric['version']}]" not in changelog:
+        problems.append(f"CHANGELOG.md has no '## [{rubric['version']}]' entry")
+
+    history = load_yaml(HISTORY)["versions"]
+    if rubric["version"] in history:
+        problems.append(f"version {rubric['version']} is already in rubric/history/scoring.yaml; bump the version")
+    for ver, rules in history.items():
+        t = rules.get("tiers", {})
+        if not (t.get("classic", 0) > t.get("wait", 0) > t.get("background", 0) > 0 and rules.get("final_max", 0) >= t.get("classic", 0)):
+            problems.append(f"history version {ver} has tiers that don't add up")
+
+    if problems:
+        raise RubricError("rubric.yaml has problems:\n  - " + "\n  - ".join(problems))
+
+
+def load_yaml_json(path):
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def totals(rubric):
+    base_max = len(rubric["categories"]) * rubric["scale"]["max"]
+    return {"base_max": base_max, "chaos_max": rubric["chaos"]["cap"], "final_max": base_max + rubric["chaos"]["cap"]}
+
+
+def band_label(band):
+    lo, hi = band["range"]
+    return f"{lo}–{hi}"
+
+
+def render_md(rubric):
+    t = totals(rubric)
+    scale = rubric["scale"]
+    chaos = rubric["chaos"]
+    box = "☐"
+    out = []
+    w = out.append
+
+    w(f"# 🎄 {rubric['title']}")
+    w("")
+    w(f"**v{rubric['version']} · {rubric['edition']}**")
+    w("")
+    w(f"*{rubric['tagline']}*")
+    w("")
+    w("> This file is built from [`rubric.yaml`](rubric.yaml). To change the rubric, edit that file and run "
+      "`python scripts/build_rubric.py`. See [CONTRIBUTING.md](../CONTRIBUTING.md).")
+    w("")
+    w("## 🎬 MOVIE INFO *(once per couch)*")
+    w("")
+    w("**Movie Title:** ______________________________ **Year:** ______")
+    w("")
+    w("**Crew:** ______________________________ **Date Watched:** ______________")
+    w("")
+    w("**Platform:** " + " ".join(f"{box} {p}" for p in rubric["movie_info"]["platforms"]))
+    w("")
+    w("**Beverage Involved:** " + " ".join(f"{box} {b}" for b in rubric["movie_info"]["beverages"]))
+    w("")
+    w("---")
+    w("")
+    w(f"### 🎯 {scale['title']}")
+    w("")
+    for band in scale["bands"]:
+        w(f"- **{band_label(band)}:** {band['label']}  ")
+        w(f"  *{band['detail']}*")
+    w("")
+    w(f"## 🗳️ THE CATEGORIES *(every Judge scores every one, {scale['min']}–{scale['max']})*")
+    w("")
+    for c in rubric["categories"]:
+        w(f"### {c['emoji']} {c['name']}")
+        w("")
+        w(f"*{c['question']}*")
+        w("")
+        for band, text in zip(scale["bands"], c["bands"]):
+            w(f"- **{band_label(band)}:** {text}")
+        w("")
+    w("---")
+    w("")
+    w("# CHAOS & CULTURAL RECORD")
+    w("")
+    w(f"## 🎁 {chaos['name']} *(once per couch)*")
+    w("")
+    w(f"*(Each check = +{chaos['points_each']} Chaos Point, max +{chaos['cap']}. "
+      "One count per couch, added to every Judge's score.)*")
+    w("")
+    for v in chaos["violations"]:
+        w(f"{box} {v['text']}  ")
+    if chaos["write_in"]["enabled"]:
+        pts = f" (+{chaos['points_each']})" if chaos["write_in"]["counts_toward_chaos"] else ""
+        w(f"{box} **{chaos['write_in']['label']}:** ______________________________{pts}")
+    w("")
+    if chaos["write_in"]["enabled"]:
+        w(f"*Once {chaos['write_in']['promotion_threshold_judges']} different Judges have written in the same "
+          "violation, it joins the official list.*")
+        w("")
+    w(f"**Chaos Bonus (0–{chaos['cap']}):** _____")
+    w("")
+    for n in rubric["judge_notes"]:
+        w(f"## {n['emoji']} {n['name']} *(each Judge)*")
+        w("")
+        w(f"*{n['prompt']}*")
+        w("")
+    w(f"## ⭐ {rubric['vibes']['title']} *(once per couch)*")
+    w("")
+    for q in rubric["vibes"]["questions"]:
+        pick = " *(pick any)*" if q["multiple"] else ""
+        w(f"**{q['question']}**{pick}  ")
+        w(" ".join(f"{box} {o}" for o in q["options"]))
+        w("")
+    w("## 🏁 FINAL SCORES *(each Judge)*")
+    w("")
+    w(f"**Base Score** (sum of all {len(rubric['categories'])} categories, out of {t['base_max']})  ")
+    w(f"**+ Chaos Bonus** (the couch's count, +0–{t['chaos_max']})  ")
+    w(f"**= Final Score** (out of {t['final_max']})")
+    w("")
+    w("## 🏆 CANON VERDICT")
+    w("")
+    w("| Verdict | Final Score | |")
+    w("| :-- | :-: | :-- |")
+    tops = [t["final_max"]] + [v["min"] - 1 for v in rubric["verdicts"][:-1]]
+    for v, top in zip(rubric["verdicts"], tops):
+        rng = f"under {rubric['verdicts'][-2]['min']}" if v["min"] == 0 and len(rubric["verdicts"]) > 1 else f"{v['min']}–{top}"
+        w(f"| {box} **{v['name']}** | {rng} | {v['motto']} |")
+    w("")
+    return "\n".join(out) + "\n"
+
+
+def render_json(rubric):
+    data = dict(rubric)
+    data["totals"] = totals(rubric)
+    return json.dumps(data, ensure_ascii=False, indent=2) + "\n"
+
+
+def main(argv):
+    check = "--check" in argv
+    try:
+        rubric = load_yaml(RUBRIC_YAML)
+        validate(rubric)
+    except RubricError as e:
+        print(f"❌ {e}")
+        return 1
+    built = {OUT_MD: render_md(rubric), OUT_JSON: render_json(rubric)}
+    if check:
+        stale = [p.relative_to(ROOT) for p, text in built.items()
+                 if not p.exists() or p.read_text(encoding="utf-8") != text]
+        if stale:
+            print("❌ These files are out of date. Run `python scripts/build_rubric.py` and commit them:")
+            for p in stale:
+                print(f"   - {p}")
+            return 1
+        print(f"✅ Rubric v{rubric['version']} checks out, and the built files are up to date.")
+        return 0
+    for path, text in built.items():
+        path.write_text(text, encoding="utf-8")
+        print(f"built {path.relative_to(ROOT)}")
+    print(f"✅ Rubric v{rubric['version']} ({totals(rubric)['final_max']} points max)")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
