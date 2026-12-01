@@ -1,5 +1,5 @@
 {
-  "version": "6.1.0",
+  "version": "6.1.1",
   "edition": "The Communal Edition",
   "title": "THE Official Watch-A-Long Rubric",
   "tagline": "One Movie. Two Opinions. No Survivors.",
@@ -143,8 +143,8 @@
     {
       "id": "believability",
       "emoji": "🌀",
-      "name": "BELIEVABILITY / LOGIC TOLERANCE",
-      "question": "How much nonsense were we asked to accept?",
+      "name": "BELIEVABILITY",
+      "question": "How much sense did this actually make? (Grading on the Hallmark curve.)",
       "bands": [
         "Time, money, and reality have no meaning.",
         "A little nonsense, but we rolled with it.",
