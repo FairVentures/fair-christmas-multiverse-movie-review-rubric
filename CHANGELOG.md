@@ -19,6 +19,10 @@ pointed in opposite directions.
   a lot.
 - Fresh printables (the Couch Card and the Cheat Sheet) with the new wording.
 
+### Fixed
+- On the Cheat Sheet, Quality of Acting's 4–6 line (One actor is trying *very hard*) no longer spills its italics
+  into the number column. It was trying very hard.
+
 ### Why it's a PATCH
 - Only the words moved. A 10 still means "Shockingly coherent for this genre" and a 1 still means "Time, money, and
   reality have no meaning," so every Believability score ever logged compares directly.
