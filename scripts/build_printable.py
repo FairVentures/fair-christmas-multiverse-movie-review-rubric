@@ -122,7 +122,7 @@ ul.viol li.wi { column-span:all; margin-top:2pt; }
 .cblock { break-inside:avoid; border-left:3pt solid #f2c14e; padding:2pt 0 2pt 7pt; margin:0 0 7pt; }
 .cblock .cn { font-size:10pt; }
 .cblock ul { margin:2pt 0 0; padding:0; list-style:none; }
-.cblock li { margin:1pt 0; display:grid; grid-template-columns:28pt 1fr; } .cblock li b { color:#0f3d2e; }
+.cblock li { margin:1pt 0; display:grid; grid-template-columns:28pt 1fr; } .cblock li > b { color:#0f3d2e; }
 .howto { display:grid; grid-template-columns:1fr 1fr; gap:6pt 16pt; margin:4pt 0 8pt; }
 .howto div { background:#fdf4dc; border-radius:4pt; padding:5pt 7pt; }
 """
@@ -209,7 +209,7 @@ def cheat_sheet(r):
     ranges = [f"{b['range'][0]}–{b['range'][1]}" for b in r["scale"]["bands"]]
     cats = "".join(f'<div class="cblock"><div class="cn">{c["emoji"]} {e(nice(c["name"]))}</div>'
                    f'<div class="cq">{e(c["question"])}</div><ul>'
-                   + "".join(f"<li><b>{rg}</b>{md(b)}</li>" for rg, b in zip(ranges, c["bands"]))
+                   + "".join(f"<li><b>{rg}</b><span>{md(b)}</span></li>" for rg, b in zip(ranges, c["bands"]))
                    + "</ul></div>" for c in r["categories"])
     ch, t = r["chaos"], r["totals"]
     verdicts = " · ".join(f"<b>{e(tv['name'])}</b> {rg}" for tv, rg in tier_ranges(r))
