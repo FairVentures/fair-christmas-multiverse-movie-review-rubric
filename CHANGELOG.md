@@ -7,6 +7,22 @@ The rubric uses [Semantic Versioning](https://semver.org/) from v6.0.0 on (the r
 with their closest SemVer number. Their dates come from file timestamps, the 2025 score log, and the
 paper scorecards from the 2025 season (the first date each version shows up on one).
 
+## [6.1.1] - 2026-11-30 · Believability Makes Sense Now
+
+Christina slid Believability the wrong way, and it wasn't her fault: the heading and the question underneath
+pointed in opposite directions.
+
+### Changed
+- **🌀 Believability** asks about the good thing now, like every other category, so sliding right always means
+  better. *How much nonsense were we asked to accept?* became *How much sense did this actually make? (Grading on
+  the Hallmark curve.)* "/ Logic Tolerance" left the heading, since a high tolerance sounded like we'd put up with
+  a lot.
+- Fresh printables (the Couch Card and the Cheat Sheet) with the new wording.
+
+### Why it's a PATCH
+- Only the words moved. A 10 still means "Shockingly coherent for this genre" and a 1 still means "Time, money, and
+  reality have no meaning," so every Believability score ever logged compares directly.
+
 ## [6.1.0] - 2026-11-29 · The Back-of-the-Scorecard Amendments
 
 Three ideas scribbled on the back of an *A Cinderella Christmas Ball* scorecard, now canon.

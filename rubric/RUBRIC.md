@@ -1,6 +1,6 @@
 # 🎄 THE Official Watch-A-Long Rubric
 
-**v6.1.0 · The Communal Edition**
+**v6.1.1 · The Communal Edition**
 
 *One Movie. Two Opinions. No Survivors.*
 
@@ -93,9 +93,9 @@
 - **4–6:** Paint By Numbers, but it Works!
 - **7–10:** Clear, engaging, occasionally surprising.
 
-### 🌀 BELIEVABILITY / LOGIC TOLERANCE
+### 🌀 BELIEVABILITY
 
-*How much nonsense were we asked to accept?*
+*How much sense did this actually make? (Grading on the Hallmark curve.)*
 
 - **1–3:** Time, money, and reality have no meaning.
 - **4–6:** A little nonsense, but we rolled with it.
