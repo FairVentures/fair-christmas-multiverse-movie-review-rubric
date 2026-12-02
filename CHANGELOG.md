@@ -7,6 +7,37 @@ The rubric uses [Semantic Versioning](https://semver.org/) from v6.0.0 on (the r
 with their closest SemVer number. Their dates come from file timestamps, the 2025 score log, and the
 paper scorecards from the 2025 season (the first date each version shows up on one).
 
+## [7.0.0] - 2026-12-01 · The Champagne Problems Act
+
+*Champagne Problems* got a 1 in Christmas Spirit from both Judges and took the crown anyway, with a pair of
+Certified Cozy Classic™ ballots. Christina called it: a movie that forgets it's Christmas shouldn't win the
+Christmas Leaderboard. It's still technically a Christmas movie, though, so it pays a tax instead of getting
+kicked out.
+
+### Added
+- **🧾 The Tinsel Tax.** Each Judge's own Christmas Spirit score sets their tax. A 1 multiplies their Final Score
+  by 0.6, a 2 by 0.7 and a 3 by 0.8, rounded to the nearest whole point. A 4 or higher pays nothing. The verdict
+  comes from the taxed score.
+- **It counts for every ballot with a Christmas Spirit score,** whichever version it was scored on. The Ledger's
+  files stay exactly as scored; the Referee applies the tax when it builds the Leaderboard. (The four 2025 movies
+  logged as totals only have no Spirit score, so they have nothing to tax.)
+- A Tinsel Tax line on the Couch Card and the Cheat Sheet, so the math still works in pencil.
+
+### Changed
+- **The Multiverse Council is John & Christina.** Quorum is one couch. Voting closes when the popcorn runs out.
+  (The old rule, where every Judge voted and voting stayed open for a week, never matched how it actually works.)
+  Everyone's ideas still come in through 💡 Got an idea?, and every idea that makes it earns a spot in the Hall of
+  Elves.
+- The edition is now named for this release: *The Champagne Problems Act*.
+
+### Why it's a MAJOR
+- Scores move. A ballot with a Christmas Spirit of 1, 2 or 3 is worth less than it was under 6.1.2.
+- The Council voted yes, unanimously, in under five minutes.
+
+### Unchanged
+- The same 13 categories, 135-point max and verdict tiers (108 / 86 / 65). A 10 in Christmas Spirit pays no tax,
+  so a perfect movie still scores 135.
+
 ## [6.1.2] - 2026-12-01 · Small Town, Big Wi-Fi Questions
 
 The 10th violation said the right thing, but it read like a note to self. It wasn't funny enough for a

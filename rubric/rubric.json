@@ -1,6 +1,6 @@
 {
-  "version": "6.1.2",
-  "edition": "The Communal Edition",
+  "version": "7.0.0",
+  "edition": "The Champagne Problems Act",
   "title": "THE Official Watch-A-Long Rubric",
   "tagline": "One Movie. Two Opinions. No Survivors.",
   "movie_info": {
@@ -249,6 +249,27 @@
       "counts_toward_chaos": true,
       "promotion_threshold_judges": 3
     }
+  },
+  "tinsel_tax": {
+    "emoji": "🧾",
+    "name": "THE TINSEL TAX",
+    "motto": "Still technically Christmas. Barely.",
+    "category": "christmas_spirit",
+    "retroactive": true,
+    "rates": [
+      {
+        "score": 1,
+        "multiplier": 0.6
+      },
+      {
+        "score": 2,
+        "multiplier": 0.7
+      },
+      {
+        "score": 3,
+        "multiplier": 0.8
+      }
+    ]
   },
   "judge_notes": [
     {

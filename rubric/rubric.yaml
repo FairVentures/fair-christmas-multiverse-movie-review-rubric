@@ -5,8 +5,8 @@
 # That rebuilds rubric/RUBRIC.md and rubric/rubric.json. CI fails if you forget.
 # Version rules (SemVer) live in CONTRIBUTING.md.
 
-version: 6.1.2
-edition: The Communal Edition
+version: 7.0.0
+edition: The Champagne Problems Act
 title: THE Official Watch-A-Long Rubric
 tagline: One Movie. Two Opinions. No Survivors.
 
@@ -197,6 +197,27 @@ chaos:
     # to the official list in the next MINOR release.
     promotion_threshold_judges: 3
 
+# Christmas has to show up. Each Judge's own score in `category` sets their tax:
+# their Final Score (categories + Chaos Bonus) is multiplied by the rate for that
+# score, then rounded to the nearest whole point (.5 rounds up). A score with no
+# rate pays no tax. The verdict comes from the taxed score.
+# retroactive: true means the Ledger's Referee taxes every ballot that has a score
+# in `category`, whichever rubric version it was scored on. The Ledger's files stay
+# exactly as scored; the tax is applied when the Leaderboard is built.
+tinsel_tax:
+  emoji: "🧾"
+  name: THE TINSEL TAX
+  motto: Still technically Christmas. Barely.
+  category: christmas_spirit
+  retroactive: true
+  rates:
+    - score: 1
+      multiplier: 0.6
+    - score: 2
+      multiplier: 0.7
+    - score: 3
+      multiplier: 0.8
+
 # Each Judge writes their own.
 judge_notes:
   - id: unhinged
@@ -233,7 +254,8 @@ vibes:
       multiple: false
       options: ["The Jokes", "The Movie", "Both", "Nobody"]
 
-# Per-Judge Final Score = sum of categories + the couch's Chaos Bonus.
+# Per-Judge Final Score = (sum of categories + the couch's Chaos Bonus) x that
+# Judge's Tinsel Tax, if they owe any.
 # min = the lowest Final Score that earns the tier. Highest tier first.
 verdicts:
   - name: Certified Cozy Classic™

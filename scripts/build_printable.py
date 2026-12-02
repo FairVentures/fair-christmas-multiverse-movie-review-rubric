@@ -89,13 +89,13 @@ th { background:#0f3d2e; color:#fff; font-weight:800; text-align:left; padding:3
 th.j { width:0.62in; vertical-align:bottom; padding:3pt 4pt; }
 th.j .who { display:block; font-size:7pt; opacity:.8; }
 th.j .line { border-color:#fff; min-width:0; width:100%; display:block; height:13pt; }
-td.cat { padding:2.5pt 6pt; height:0.44in; }
+td.cat { padding:2.5pt 6pt; height:0.42in; }
 .cn { font-weight:800; font-size:9.5pt; }
 .cq { font-style:italic; color:#46564e; }
 td.s { width:0.62in; }
 tr.tot td { background:#fdf4dc; height:0.3in; }
 tr.tot td.cat { font-size:9.5pt; }
-.foot { margin-top:auto; display:flex; justify-content:space-between; font-size:7.5pt; color:#46564e; border-top:0.8pt solid #9aa8a0; padding-top:3pt; }
+.foot { margin-top:auto; flex:none; display:flex; justify-content:space-between; font-size:7.5pt; color:#46564e; border-top:0.8pt solid #9aa8a0; padding-top:3pt; }
 .more { font-size:7.8pt; color:#46564e; margin-top:4pt; }
 ul.viol { list-style:none; padding:0; margin:0; columns:2; column-gap:14pt; }
 ul.viol li { display:flex; align-items:flex-start; margin:0 0 4pt; break-inside:avoid; font-size:9.3pt; }
@@ -126,6 +126,14 @@ ul.viol li.wi { column-span:all; margin-top:2pt; }
 .howto { display:grid; grid-template-columns:1fr 1fr; gap:6pt 16pt; margin:4pt 0 8pt; }
 .howto div { background:#fdf4dc; border-radius:4pt; padding:5pt 7pt; }
 """
+
+
+def tax_rates(r):
+    """'Spirit 1? ×0.6 · 2? ×0.7 · 3? ×0.8', short enough for one line of the Couch Card."""
+    tax = r["tinsel_tax"]
+    rates = sorted(tax["rates"], key=lambda x: x["score"])
+    bits = [f"{x['score']}? ×{x['multiplier']:g}" for x in rates]
+    return "Spirit " + " · ".join(bits)
 
 
 def page_top(r, label, right):
@@ -161,10 +169,13 @@ def couch_card(r):
     cells = '<td class="s"></td>' * JUDGE_SLOTS
     rows = "".join(f'<tr><td class="cat"><div class="cn">{c["emoji"]} {e(nice(c["name"]))}</div>'
                    f'<div class="cq">{e(c["question"])}</div></td>{cells}</tr>' for c in r["categories"])
-    for a, b in [("Categories, added up", f"max {t['base_max']}"),
-                 ("+ Chaos Bonus", f"from the back, max +{t['chaos_max']}"),
-                 ("Final Score", f"max {t['final_max']}"),
-                 ("Canon Verdict", "tiers on the back")]:
+    totals = [("Categories, added up", f"max {t['base_max']}"),
+              ("+ Chaos Bonus", f"from the back, max +{t['chaos_max']}")]
+    if r.get("tinsel_tax"):
+        tax = r["tinsel_tax"]
+        totals.append((f"{tax['emoji']} × Tinsel Tax", f"{tax_rates(r)}, rounded"))
+    totals += [("Final Score", f"max {t['final_max']}"), ("Canon Verdict", "tiers on the back")]
+    for a, b in totals:
         rows += f'<tr class="tot"><td class="cat"><b>{a}</b> &nbsp;<span class="cq">{b}</span></td>{cells}</tr>'
     front = (f'<section class="page">{page_top(r, "Couch Card", "Phones down.<br>Pencils up.")}'
              '<div class="info"><div class="field">Movie <span class="line"></span></div>'
@@ -213,12 +224,15 @@ def cheat_sheet(r):
                    + "</ul></div>" for c in r["categories"])
     ch, t = r["chaos"], r["totals"]
     verdicts = " · ".join(f"<b>{e(tv['name'])}</b> {rg}" for tv, rg in tier_ranges(r))
+    tax = r.get("tinsel_tax")
+    taxed = (f' Then the <b>{tax["emoji"]} Tinsel Tax</b>, from your own Christmas Spirit score: '
+             f'{e(tax_rates(r)[len("Spirit "):])}, rounded. Anything else pays no tax.') if tax else ""
     page = (f'<section class="page">{page_top(r, "Cheat Sheet", "Print once.<br>Keep it by the popcorn.")}'
             f'<div class="guide">{guide_line(r)}</div>'
             f'<div class="cats">{cats}</div>'
             '<div class="howto">'
             f'<div><b>Final Score</b> = all {len(r["categories"])} categories added up (max {t["base_max"]}) + the couch\'s '
-            f'Chaos Bonus (max +{t["chaos_max"]}). Max {t["final_max"]}.</div>'
+            f'Chaos Bonus (max +{t["chaos_max"]}).{taxed} Max {t["final_max"]}.</div>'
             f'<div><b>Canon Verdict:</b> {verdicts}</div></div>'
             f'{foot(r, "Cheat Sheet")}</section>')
     return doc(r, "Cheat Sheet", [page])

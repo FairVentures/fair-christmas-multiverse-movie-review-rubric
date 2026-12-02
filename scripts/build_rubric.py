@@ -70,6 +70,18 @@ def validate(rubric):
             problems.append(f"category {c['id']} has {len(c['bands'])} band descriptions; "
                             f"the scale has {len(scale['bands'])} bands")
 
+    tax = rubric.get("tinsel_tax")
+    if tax:
+        if tax["category"] not in [c["id"] for c in rubric["categories"]]:
+            problems.append(f"the Tinsel Tax is based on '{tax['category']}', which isn't a category")
+        taxed = [r["score"] for r in tax["rates"]]
+        unique("Tinsel Tax score", [str(s) for s in taxed])
+        for s in taxed:
+            if not scale["min"] <= s <= scale["max"]:
+                problems.append(f"the Tinsel Tax has a rate for {s}, which isn't on the {scale['min']}–{scale['max']} scale")
+        if scale["max"] in taxed:
+            problems.append(f"a {scale['max']} can't be taxed, or nobody could reach the max score")
+
     final_max = totals(rubric)["final_max"]
     mins = [v["min"] for v in rubric["verdicts"]]
     if mins != sorted(mins, reverse=True) or len(set(mins)) != len(mins):
@@ -108,6 +120,32 @@ def totals(rubric):
 def band_label(band):
     lo, hi = band["range"]
     return f"{lo}–{hi}"
+
+
+def tax_free(rubric):
+    """The scores that pay no Tinsel Tax, as a label like '4–10'."""
+    tax, scale = rubric["tinsel_tax"], rubric["scale"]
+    free = [s for s in range(scale["min"], scale["max"] + 1) if s not in {r["score"] for r in tax["rates"]}]
+    runs, start = [], free[0]
+    for a, b in zip(free, free[1:] + [None]):
+        if b != a + 1:
+            runs.append(f"{start}" if start == a else f"{start}–{a}")
+            start = b
+    return ", ".join(runs)
+
+
+def tax_lines(rubric):
+    """The Tinsel Tax section of RUBRIC.md."""
+    tax = rubric["tinsel_tax"]
+    cat = next(c for c in rubric["categories"] if c["id"] == tax["category"])
+    out = [f"## {tax['emoji']} {tax['name']} *(each Judge)*", "",
+           f"*{tax['motto']}*", "",
+           f"Christmas has to show up. Your own {cat['emoji']} {cat['name'].title()} score sets your tax:", "",
+           f"| {cat['name'].title()} | Multiply your score by |", "| :-: | :-: |"]
+    out += [f"| {r['score']} | ×{r['multiplier']:g} |" for r in sorted(tax["rates"], key=lambda r: r["score"])]
+    out += [f"| {tax_free(rubric)} | No tax |", "",
+            "Round to the nearest whole point (.5 rounds up), then find your verdict.", ""]
+    return out
 
 
 def render_md(rubric):
@@ -192,8 +230,15 @@ def render_md(rubric):
     w("")
     w(f"**Base Score** (sum of all {len(rubric['categories'])} categories, out of {t['base_max']})  ")
     w(f"**+ Chaos Bonus** (the couch's count, +0–{t['chaos_max']})  ")
+    if rubric.get("tinsel_tax"):
+        tax = rubric["tinsel_tax"]
+        taxed = sorted(r["score"] for r in tax["rates"])
+        cat = next(c for c in rubric["categories"] if c["id"] == tax["category"])
+        w(f"**× {tax['emoji']} Tinsel Tax** (only if your {cat['name'].title()} was {taxed[0]}–{taxed[-1]})  ")
     w(f"**= Final Score** (out of {t['final_max']})")
     w("")
+    if rubric.get("tinsel_tax"):
+        out.extend(tax_lines(rubric))
     w("## 🏆 CANON VERDICT")
     w("")
     w("| Verdict | Final Score | |")
