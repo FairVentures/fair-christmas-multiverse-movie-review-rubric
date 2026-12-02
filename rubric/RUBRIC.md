@@ -1,6 +1,6 @@
 # 🎄 THE Official Watch-A-Long Rubric
 
-**v7.0.0 · The Champagne Problems Act**
+**v7.0.1 · The Champagne Problems Act**
 
 *One Movie. Two Opinions. No Survivors.*
 
@@ -186,10 +186,10 @@
 
 **Base Score** (sum of all 13 categories, out of 130)  
 **+ Chaos Bonus** (the couch's count, +0–5)  
-**× 🧾 Tinsel Tax** (only if your Christmas Spirit was 1–3)  
+**× 🎄 Tinsel Tax** (only if your Christmas Spirit was 1–3)  
 **= Final Score** (out of 135)
 
-## 🧾 THE TINSEL TAX *(each Judge)*
+## 🎄 THE TINSEL TAX *(each Judge)*
 
 *Still technically Christmas. Barely.*
 

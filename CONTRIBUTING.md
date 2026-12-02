@@ -48,7 +48,7 @@ The version tells you one thing: **can scores from two versions be compared dire
 | **PATCH** (6.0.0 → 6.0.1) | Words and polish | Jokes, typos, rewording a band description without changing what it means |
 
 Every ballot records the version it was scored on, and the Leaderboard compares movies by percent of the max score,
-so a MAJOR change never breaks old scores. The one rule that reaches back is the 🧾 Tinsel Tax: it counts for every
+so a MAJOR change never breaks old scores. The one rule that reaches back is the 🎄 Tinsel Tax: it counts for every
 ballot with a Christmas Spirit score, whichever version it was scored on.
 
 ## 🗳️ How a change becomes canon
