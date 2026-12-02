@@ -205,7 +205,7 @@ chaos:
 # in `category`, whichever rubric version it was scored on. The Ledger's files stay
 # exactly as scored; the tax is applied when the Leaderboard is built.
 tinsel_tax:
-  emoji: "🧾"
+  emoji: "🎄"
   name: THE TINSEL TAX
   motto: Still technically Christmas. Barely.
   category: christmas_spirit

@@ -15,7 +15,7 @@ Christmas Leaderboard. It's still technically a Christmas movie, though, so it p
 kicked out.
 
 ### Added
-- **🧾 The Tinsel Tax.** Each Judge's own Christmas Spirit score sets their tax. A 1 multiplies their Final Score
+- **🎄 The Tinsel Tax.** Each Judge's own Christmas Spirit score sets their tax. A 1 multiplies their Final Score
   by 0.6, a 2 by 0.7 and a 3 by 0.8, rounded to the nearest whole point. A 4 or higher pays nothing. The verdict
   comes from the taxed score.
 - **It counts for every ballot with a Christmas Spirit score,** whichever version it was scored on. The Ledger's
