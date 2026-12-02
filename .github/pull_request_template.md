@@ -14,4 +14,4 @@
 - [ ] Added an entry at the top of `CHANGELOG.md`
 - [ ] Ran `python scripts/build_rubric.py` (the check will tell you if you forgot)
 - [ ] Credited the idea in `HALL_OF_ELVES.md`
-- [ ] **MAJOR only:** the Council vote passed (link it here)
+- [ ] **MAJOR only:** the Multiverse Council (John & Christina) said yes

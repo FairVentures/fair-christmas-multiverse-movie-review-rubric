@@ -94,6 +94,31 @@
         }
       }
     },
+    "tinsel_tax": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["emoji", "name", "motto", "category", "retroactive", "rates"],
+      "properties": {
+        "emoji": { "$ref": "#/$defs/text" },
+        "name": { "$ref": "#/$defs/text" },
+        "motto": { "$ref": "#/$defs/text" },
+        "category": { "$ref": "#/$defs/id" },
+        "retroactive": { "type": "boolean" },
+        "rates": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["score", "multiplier"],
+            "properties": {
+              "score": { "type": "integer" },
+              "multiplier": { "type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1 }
+            }
+          }
+        }
+      }
+    },
     "judge_notes": {
       "type": "array",
       "items": {

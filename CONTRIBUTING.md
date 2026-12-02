@@ -1,6 +1,6 @@
 # Contributing to the Multiverse 🎄
 
-Every Judge can change the rubric. That's the whole point. There are just two doors into the same room.
+Every Judge can shape the rubric. That's the whole point. There are just two doors into the same room.
 
 ## 🛋️ The Couch door (no GitHub needed)
 
@@ -48,13 +48,16 @@ The version tells you one thing: **can scores from two versions be compared dire
 | **PATCH** (6.0.0 → 6.0.1) | Words and polish | Jokes, typos, rewording a band description without changing what it means |
 
 Every ballot records the version it was scored on, and the Leaderboard compares movies by percent of the max score,
-so a MAJOR change never breaks old scores.
+so a MAJOR change never breaks old scores. The one rule that reaches back is the 🧾 Tinsel Tax: it counts for every
+ballot with a Christmas Spirit score, whichever version it was scored on.
 
 ## 🗳️ How a change becomes canon
 
 - **PATCH and MINOR:** the Keeper of the Canon reviews and merges.
-- **MAJOR:** goes to the **Multiverse Council**. Every Judge gets one vote, and there's no limit on Judges. It passes
-  with a majority of the votes cast. Voting stays open for a week.
+- **MAJOR:** goes to the **Multiverse Council**, which is John & Christina. Quorum is one couch. Voting closes when
+  the popcorn runs out.
+- Everyone else's ideas still come in through 💡 Got an idea? (or straight to the Keeper), and every idea that makes
+  it into the rubric earns a spot in the [Hall of Elves](HALL_OF_ELVES.md).
 - **Write-in violations promote themselves:** once 3 different Judges have written in the same "Tonight's Violation,"
   it joins the official list in the next MINOR release.
 
