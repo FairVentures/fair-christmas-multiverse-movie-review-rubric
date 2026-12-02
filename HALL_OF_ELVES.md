@@ -4,6 +4,7 @@ Everyone who shaped the rubric, whichever door their idea came through. First na
 
 | Version | What changed | Proposed by |
 | :-- | :-- | :-- |
+| 6.1.2 | Punched up the small-town violation: the locals need the city girl to explain Wi-Fi | John & Christina |
 | 6.1.1 | Caught Believability's heading and question pointing opposite ways (by sliding it the wrong way, the best kind of bug report) | Christina |
 | 6.1.0 | The small-town violation, Filter Check, and Who Were We Laughing At? (written on the back of a scorecard), plus printables so nobody's on their phone | John |
 | 6.0.0 | The Communal Edition: any number of Judges and crews, Tonight's Violation, SemVer | John & Christina |

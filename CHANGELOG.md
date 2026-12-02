@@ -7,6 +7,21 @@ The rubric uses [Semantic Versioning](https://semver.org/) from v6.0.0 on (the r
 with their closest SemVer number. Their dates come from file timestamps, the 2025 score log, and the
 paper scorecards from the 2025 season (the first date each version shows up on one).
 
+## [6.1.2] - 2026-12-01 · Small Town, Big Wi-Fi Questions
+
+The 10th violation said the right thing, but it read like a note to self. It wasn't funny enough for a
+Hallmark Multiverse Violation™.
+
+### Changed
+- **The small-town violation** now reads *The locals need the city girl to explain Wi-Fi*. (Was: The “small town”
+  folks are written to look stupid.) Same violation: the townsfolk are still written a few snowflakes short of a
+  blizzard.
+- Fresh printables (the Couch Card and the Cheat Sheet) with the new wording.
+
+### Why it's a PATCH
+- Only the words moved. It's the same checkbox (`small_town_dopes`) worth the same +1, so anything already checked
+  still counts and every score compares directly.
+
 ## [6.1.1] - 2026-11-30 · Believability Makes Sense Now
 
 Christina slid Believability the wrong way, and it wasn't her fault: the heading and the question underneath

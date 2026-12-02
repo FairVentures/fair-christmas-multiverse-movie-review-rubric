@@ -1,6 +1,6 @@
 # 🎄 THE Official Watch-A-Long Rubric
 
-**v6.1.1 · The Communal Edition**
+**v6.1.2 · The Communal Edition**
 
 *One Movie. Two Opinions. No Survivors.*
 
@@ -150,7 +150,7 @@
 ☐ Small town has suspiciously high number of bakeries  
 ☐ Someone says “I forgot what really matters”  
 ☐ Child delivers wisdom like a 900-year-old monk  
-☐ The “small town” folks are written to look stupid  
+☐ The locals need the city girl to explain Wi-Fi  
 ☐ **Tonight's Violation (write-in):** ______________________________ (+1)
 
 *Once 3 different Judges have written in the same violation, it joins the official list.*
