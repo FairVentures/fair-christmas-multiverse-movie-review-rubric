@@ -6,10 +6,20 @@ Every Judge can change the rubric. That's the whole point. There are just two do
 
 Got an idea mid-movie? A new violation, a category that isn't pulling its weight, a joke that needs punching up?
 
-- Use **Propose an Amendment** on the ballot page, or
+- Use the **💡 Got an idea?** box on the Ballot Box, or
 - tell the Keeper of the Canon (John).
 
 That's it. Your idea gets written up as an issue here, and you get the credit in the [Hall of Elves](HALL_OF_ELVES.md).
+
+## 🗳️ Ideas for the Ballot Box itself
+
+The same box takes ideas for the *page* too: "I wish I could score on my own phone," "the Leaderboard should
+show…," anything about how couch night works on the Ballot Box. Pick **🗳️ Something about this page** and say it
+in plain words.
+
+Those ideas get filed in the private Ledger, where the Ballot Box lives, not here. The Keeper decides what gets
+built, and every change is tried on a test copy before it goes live. They earn a spot in the
+[Hall of Elves](HALL_OF_ELVES.md) too, in the Ballot Box wing.
 
 ## 🧝 The Workshop door (for the git-inclined)
 
