@@ -5,7 +5,7 @@
 # That rebuilds rubric/RUBRIC.md and rubric/rubric.json. CI fails if you forget.
 # Version rules (SemVer) live in CONTRIBUTING.md.
 
-version: 7.0.0
+version: 7.0.1
 edition: The Champagne Problems Act
 title: THE Official Watch-A-Long Rubric
 tagline: One Movie. Two Opinions. No Survivors.
@@ -205,7 +205,7 @@ chaos:
 # in `category`, whichever rubric version it was scored on. The Ledger's files stay
 # exactly as scored; the tax is applied when the Leaderboard is built.
 tinsel_tax:
-  emoji: "🧾"
+  emoji: "🎄"
   name: THE TINSEL TAX
   motto: Still technically Christmas. Barely.
   category: christmas_spirit

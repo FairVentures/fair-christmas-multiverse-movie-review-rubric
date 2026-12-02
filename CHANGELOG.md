@@ -7,6 +7,19 @@ The rubric uses [Semantic Versioning](https://semver.org/) from v6.0.0 on (the r
 with their closest SemVer number. Their dates come from file timestamps, the 2025 score log, and the
 paper scorecards from the 2025 season (the first date each version shows up on one).
 
+## [7.0.1] - 2026-12-02 · The Tinsel Tax Gets Its Tree
+
+The Keeper didn't recognize 🧾 (it's a receipt, it turns out). The Tinsel Tax is about Christmas Spirit, so it wears the
+Christmas Spirit tree now.
+
+### Changed
+- **The Tinsel Tax's emoji** is 🎄 instead of 🧾, on the Couch Card, the Cheat Sheet, RUBRIC.md, the Leaderboard and
+  the Ballot Box. The Ledger and the Ballot Box read it from the rubric from now on, so the next swap is one line.
+- Fresh printables (the Couch Card and the Cheat Sheet) with the tree.
+
+### Why it's a PATCH
+- Only the emoji moved. Same rates, same rounding, same scores.
+
 ## [7.0.0] - 2026-12-01 · The Champagne Problems Act
 
 *Champagne Problems* got a 1 in Christmas Spirit from both Judges and took the crown anyway, with a pair of

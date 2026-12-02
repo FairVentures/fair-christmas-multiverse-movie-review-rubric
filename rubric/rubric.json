@@ -1,5 +1,5 @@
 {
-  "version": "7.0.0",
+  "version": "7.0.1",
   "edition": "The Champagne Problems Act",
   "title": "THE Official Watch-A-Long Rubric",
   "tagline": "One Movie. Two Opinions. No Survivors.",
@@ -251,7 +251,7 @@
     }
   },
   "tinsel_tax": {
-    "emoji": "🧾",
+    "emoji": "🎄",
     "name": "THE TINSEL TAX",
     "motto": "Still technically Christmas. Barely.",
     "category": "christmas_spirit",
