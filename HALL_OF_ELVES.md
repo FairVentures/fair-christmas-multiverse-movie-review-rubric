@@ -11,3 +11,13 @@ Everyone who shaped the rubric, whichever door their idea came through. First na
 | 1.0.0 – 5.1.0 | Founded the Fair Christmas Multiverse™ | John & Christina |
 
 *Your name goes here next.* 🎄
+
+## 🗳️ The Ballot Box wing
+
+Ideas that made the Ballot Box better to use on the couch.
+
+| Date | What changed | Idea from |
+| :-- | :-- | :-- |
+| 2026-11-30 | The three-act Ballot Box: 🎟️ Pre-Show, 🍿 Live, 🎞️ Credits | John |
+
+*Got an idea? There's a 💡 box for that.* 🛋️

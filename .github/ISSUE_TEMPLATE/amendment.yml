@@ -8,6 +8,9 @@ body:
       value: |
         Thanks for making the Multiverse better. 🎄 Small changes get merged by the Keeper of the Canon;
         big ones (MAJOR) go to a Council vote, where every Judge gets one vote.
+
+        Got an idea for the **Ballot Box page** instead? Use the **💡 Got an idea?** box on the Ballot Box, or tell
+        the Keeper. Those live in the private Ledger.
   - type: dropdown
     id: kind
     attributes:
