@@ -7,7 +7,24 @@
   "required": ["version", "edition", "title", "tagline", "movie_info", "scale", "categories", "chaos", "judge_notes", "vibes", "verdicts"],
   "$defs": {
     "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
-    "text": { "type": "string", "minLength": 1 }
+    "text": { "type": "string", "minLength": 1 },
+    "reaction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "detail"],
+      "properties": { "name": { "$ref": "#/$defs/text" }, "detail": { "$ref": "#/$defs/text" } }
+    },
+    "cringe_direction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "emoji", "name", "detail"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "emoji": { "$ref": "#/$defs/text" },
+        "name": { "$ref": "#/$defs/text" },
+        "detail": { "$ref": "#/$defs/text" }
+      }
+    }
   },
   "properties": {
     "version": { "type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$" },
@@ -114,6 +131,56 @@
             "properties": {
               "score": { "type": "integer" },
               "multiplier": { "type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1 }
+            }
+          }
+        }
+      }
+    },
+    "cringe_factor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["emoji", "name", "motto", "prompt", "scope", "levels", "directions", "split", "tiebreaker", "trophies"],
+      "properties": {
+        "emoji": { "$ref": "#/$defs/text" },
+        "name": { "$ref": "#/$defs/text" },
+        "motto": { "$ref": "#/$defs/text" },
+        "prompt": { "$ref": "#/$defs/text" },
+        "scope": { "enum": ["viewing"] },
+        "levels": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["level", "name", "detail"],
+            "properties": {
+              "level": { "type": "integer", "minimum": 0 },
+              "name": { "$ref": "#/$defs/text" },
+              "detail": { "$ref": "#/$defs/text" },
+              "cozy": { "$ref": "#/$defs/reaction" },
+              "corrosive": { "$ref": "#/$defs/reaction" }
+            }
+          }
+        },
+        "directions": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": { "$ref": "#/$defs/cringe_direction" }
+        },
+        "split": { "$ref": "#/$defs/cringe_direction" },
+        "tiebreaker": { "$ref": "#/$defs/text" },
+        "trophies": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["direction", "emoji", "name", "detail"],
+            "properties": {
+              "direction": { "$ref": "#/$defs/id" },
+              "emoji": { "$ref": "#/$defs/text" },
+              "name": { "$ref": "#/$defs/text" },
+              "detail": { "$ref": "#/$defs/text" }
             }
           }
         }

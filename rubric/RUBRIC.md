@@ -1,6 +1,6 @@
 # 🎄 THE Official Watch-A-Long Rubric
 
-**v7.0.1 · The Champagne Problems Act**
+**v7.1.0 · The Champagne Problems Act**
 
 *One Movie. Two Opinions. No Survivors.*
 
@@ -156,6 +156,32 @@
 *Once 3 different Judges have written in the same violation, it joins the official list.*
 
 **Chaos Bonus (0–5):** _____
+
+## 🫣 THE CRINGE FACTOR *(once per couch, live)*
+
+*Rated by what your body does, not what your brain thinks.*
+
+Every time the couch cringes, mark how bad and which way. The night's peak is the movie's rating. No points: it never moves a score.
+
+| CF | The reaction | 🧸 Cozy | ☢️ Corrosive |
+| :-: | :-- | :-- | :-- |
+| 0 | **Clean:** Nobody flinched. |  |  |
+| 1 | **Mild Wince:** One line lands with a thud. | **Fond Wince:** “Aww, no.” | **Eye Roll:** “Oh, come on.” |
+| 2 | **Couch Shift:** Somebody moves for no reason. | **Pillow Clutch:** You grab something soft. | **Phone Check:** You start scrolling. |
+| 3 | **Finger Peek:** Watching through your fingers. | **Giggle Peek:** Laughing through your fingers. | **Pained Squint:** Suffering through your fingers. |
+| 4 | **The Look:** You turn and look at each other. Nobody speaks. | **The Grin:** You look at each other and crack up. | **The Hostage Look:** Dead eyes. Then you check how much is left. |
+| 5 | **Evacuation:** Somebody suddenly “needs a snack.” | **Rewind It:** So bad you watch it again. | **Pull the Plug:** You turn it off for good. |
+
+- 🧸 **Cozy:** We're loving how bad it is.
+- ☢️ **Corrosive:** We are suffering.
+- 🫤 **Split Couch:** The night's peak went both ways. One of us is grinning; one of us has dead eyes.
+
+*Can't tell which way? Would we make friends watch this just to see their faces? Yes: Cozy. Only as a warning: Corrosive.*
+
+**Tonight's peak:** CF-___ (0–5) ☐ 🧸 Cozy ☐ ☢️ Corrosive ☐ 🫤 Split Couch  
+*Write it like CF-4☢️.*
+
+**Leaderboard trophies:** 🫣 **The Hostage Award**, the worst ☢️ peak of any Viewing · 🧸 **Coziest Cringe**, the biggest 🧸 peak of any Viewing. A 🫤 Split Couch counts for both, but a clean 🧸 or ☢️ wins a tie at the same level.
 
 ## 🔔 MOST UNHINGED MOMENT *(each Judge)*
 

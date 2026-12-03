@@ -7,6 +7,34 @@ The rubric uses [Semantic Versioning](https://semver.org/) from v6.0.0 on (the r
 with their closest SemVer number. Their dates come from file timestamps, the 2025 score log, and the
 paper scorecards from the 2025 season (the first date each version shows up on one).
 
+## [7.1.0] - 2026-12-02 · The Hostage Look
+
+Halfway through *Guarding Stars*, John & Christina turned and looked at each other with dead eyes, and realized
+the rubric had no box for that. Some movies make you cringe and you love it. Some make you cringe and you check
+how many minutes are left. Now there's a way to say which.
+
+### Added
+- **🫣 The Cringe Factor.** Logged live, once per couch, while the movie plays. Every time the couch cringes, mark
+  how bad it was (0 to 5, from *Clean* to *Evacuation*) and which way it went: 🧸 **Cozy** (loving how bad it is)
+  or ☢️ **Corrosive** (suffering). Every level has a name both ways, from *Fond Wince* and *Eye Roll* up to *Rewind
+  It* and *Pull the Plug*. The night's highest level is the movie's rating, written like **CF-4☢️**.
+- **🫤 Split Couch,** for when the night's peak went both ways (one of you grinning, one of you with dead eyes).
+- **Two Leaderboard trophies:** 🫣 **The Hostage Award** (the worst ☢️ peak of any Viewing) and 🧸 **Coziest
+  Cringe** (the biggest 🧸 peak). The Ledger's Referee hands them out.
+- A Cringe Factor grid on the back of the Couch Card (check a box each time you cringe; the highest box wins), and
+  the full table on the Cheat Sheet.
+
+### Changed
+- The back of the Couch Card got a little tighter to make room: the Judges' Notes lines sit a touch closer together,
+  and the *After the credits* note fits on one line.
+
+### Fixed
+- **The printables' overflow check** now lays each page out at its printed width. It used to measure at screen
+  width, where text wraps less, so a page could overflow on paper and still pass.
+
+### Why it's a MINOR
+- It's worth no points. Every score, tax and verdict stays exactly where it was, so every ballot still compares.
+
 ## [7.0.1] - 2026-12-02 · The Tinsel Tax Gets Its Tree
 
 The Keeper didn't recognize 🧾 (it's a receipt, it turns out). The Tinsel Tax is about Christmas Spirit, so it wears the

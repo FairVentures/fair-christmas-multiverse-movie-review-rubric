@@ -19,6 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 FONTS = ROOT / "printables" / "fonts"
 JUDGE_SLOTS = 6
+PRINT_WIDTH_PX = round((8.5 - 2 * 0.45) * 96)  # Letter, minus the 0.45in side margins in @page below
 
 
 def e(s):
@@ -101,18 +102,18 @@ ul.viol { list-style:none; padding:0; margin:0; columns:2; column-gap:14pt; }
 ul.viol li { display:flex; align-items:flex-start; margin:0 0 4pt; break-inside:avoid; font-size:9.3pt; }
 ul.viol li .box { margin-top:1.5pt; }
 ul.viol li.wi { column-span:all; margin-top:2pt; }
-.chaosline { display:flex; justify-content:space-between; align-items:center; background:#fdf4dc; border-radius:4pt; padding:5pt 8pt; margin:5pt 0 10pt; font-size:9.3pt; }
+.chaosline { display:flex; justify-content:space-between; align-items:center; background:#fdf4dc; border-radius:4pt; padding:4pt 8pt; margin:3pt 0 5pt; font-size:9.3pt; }
 .bonus { font-family:Shrikhand, serif; color:#0f3d2e; font-size:12pt; white-space:nowrap; }
 .bonus .boxbig { display:inline-block; width:0.5in; height:0.3in; border:1pt solid #1d2a24; border-radius:3pt; vertical-align:middle; margin-left:4pt; background:#fff; }
-.vibes { display:grid; grid-template-columns:1fr 1fr; gap:5pt 16pt; margin-bottom:10pt; font-size:9.3pt; }
-.vq div { margin-top:2pt; }
-.notes { display:grid; grid-template-columns:repeat(3, 1fr); gap:7pt 10pt; margin-bottom:10pt; }
-.note { border:0.8pt solid #9aa8a0; border-radius:4pt; padding:5pt 8pt 7pt; }
+.vibes { display:grid; grid-template-columns:1fr 1fr; gap:3pt 16pt; margin-bottom:5pt; font-size:9.3pt; }
+.vq div { margin-top:1pt; }
+.notes { display:grid; grid-template-columns:repeat(3, 1fr); gap:5pt 10pt; margin-bottom:7pt; }
+.note { border:0.8pt solid #9aa8a0; border-radius:4pt; padding:4pt 8pt 5pt; }
 .note .who { display:flex; gap:4pt; font-weight:800; margin-bottom:2pt; }
-.nl { display:flex; gap:4pt; align-items:flex-end; margin-top:6pt; }
-.nlab { font-weight:800; margin-top:6pt; font-size:8.5pt; }
+.nl { display:flex; gap:4pt; align-items:flex-end; margin-top:4pt; }
+.nlab { font-weight:800; margin-top:4pt; font-size:8.5pt; }
 .nl b { white-space:nowrap; }
-.tiers { display:grid; grid-template-columns:repeat(4, 1fr); gap:6pt; margin-bottom:10pt; }
+.tiers { display:grid; grid-template-columns:repeat(4, 1fr); gap:6pt; margin-bottom:7pt; }
 .tier { border:0.8pt solid #9aa8a0; border-radius:4pt; padding:4pt 6pt; display:flex; flex-direction:column; gap:1pt; }
 .tier .rng { font-family:Shrikhand, serif; color:#0f3d2e; font-size:11pt; }
 .tier i { color:#46564e; font-size:7.8pt; }
@@ -125,7 +126,61 @@ ul.viol li.wi { column-span:all; margin-top:2pt; }
 .cblock li { margin:1pt 0; display:grid; grid-template-columns:28pt 1fr; } .cblock li > b { color:#0f3d2e; }
 .howto { display:grid; grid-template-columns:1fr 1fr; gap:6pt 16pt; margin:4pt 0 8pt; }
 .howto div { background:#fdf4dc; border-radius:4pt; padding:5pt 7pt; }
+table.cf { margin:3pt 0 0; table-layout:fixed; font-size:8.1pt; }
+table.cf td.side { width:0.85in; }
+table.cf td { padding:2pt 5pt; vertical-align:middle; }
+table.cf td.side { font-weight:800; white-space:nowrap; }
+table.cf td .opt { white-space:normal; margin:0; align-items:flex-start; }
+table.cf td .opt .box { margin-top:1pt; }
+.cfline { display:flex; justify-content:space-between; align-items:center; gap:10pt; margin:2pt 0 4pt; font-size:8.8pt; }
+.cfline .peak { font-family:Shrikhand, serif; color:#0f3d2e; font-size:11pt; white-space:nowrap; }
+.cfline .peak .boxbig { display:inline-block; width:0.4in; height:0.26in; border:1pt solid #1d2a24; border-radius:3pt; vertical-align:middle; margin:0 4pt; background:#fff; }
+.cblock.cf li { grid-template-columns:12pt 1fr; margin:0; }
+.cblock.cf ul + .cq { margin-top:2pt; }
+h2 .aside { font-family:Nunito, 'Noto Color Emoji', sans-serif; font-style:italic; font-size:8.5pt; color:#46564e; margin-left:4pt; }
 """
+
+
+def aside(text):
+    """A short note in body type, sitting on the same line as a heading."""
+    return f'<span class="aside">{e(text)}</span>'
+
+
+def cringe_parts(r):
+    cf = r["cringe_factor"]
+    dirs = {d["id"]: d for d in cf["directions"]}
+    return cf, dirs["cozy"], dirs["corrosive"], cf["split"]
+
+
+def cringe_grid(r):
+    """The Couch Card's Cringe Factor: check a box every time you cringe. The highest box is the night's rating."""
+    cf, cz, co, sp = cringe_parts(r)
+    levels = [lv for lv in cf["levels"] if lv["level"] > 0]
+    rows = ""
+    for d in (cz, co):
+        cells = "".join(f'<td><span class="opt"><i class="box"></i><span><b>{lv["level"]}</b> {e(lv[d["id"]]["name"])}</span>'
+                        f'</span></td>' for lv in levels)
+        rows += f'<tr><td class="side">{d["emoji"]} {e(d["name"])}</td>{cells}</tr>'
+    zero = cf["levels"][0]
+    return (f'<h2>{cf["emoji"]} {e(nice(cf["name"]))} {aside("Live, once per couch. Check a box every time you cringe. Highest box wins. No points.")}</h2>'
+            f'<table class="cf"><tbody>{rows}</tbody></table>'
+            f'<div class="cfline"><span class="opt"><i class="box"></i>0 · {e(zero["name"])}: {e(zero["detail"][0].lower() + zero["detail"][1:])}</span>'
+            f'<span><i>Peak went both ways?</i> {sp["emoji"]} <b>{e(sp["name"])}</b></span>'
+            f'<span class="peak">Tonight: CF-<span class="boxbig"></span>{cz["emoji"]} {co["emoji"]} {sp["emoji"]}</span></div>')
+
+
+def cringe_block(r):
+    """The Cheat Sheet's Cringe Factor, styled like a category so it sits in the columns."""
+    cf, cz, co, sp = cringe_parts(r)
+    rows = ""
+    for lv in cf["levels"]:
+        both = (f'{cz["emoji"]} {e(lv["cozy"]["name"])} · {co["emoji"]} {e(lv["corrosive"]["name"])}'
+                if lv.get("cozy") else e(lv["detail"]))
+        rows += f'<li><b>{lv["level"]}</b><span>{e(lv["name"])}: {both}</span></li>'
+    return (f'<div class="cblock cf"><div class="cn">{cf["emoji"]} {e(nice(cf["name"]))}</div>'
+            f'<div class="cq">Live, once per couch. The peak is the rating. No points.</div>'
+            f'<ul>{rows}</ul>'
+            f'<div class="cq">{cz["emoji"]} loving it · {co["emoji"]} suffering · {sp["emoji"]} {e(sp["name"])}: both ways</div></div>')
 
 
 def tax_rates(r):
@@ -202,16 +257,16 @@ def couch_card(r):
                     f'{note_lines}</div>' for _ in range(JUDGE_SLOTS))
     verdicts = "".join(f'<div class="tier"><b>{e(tv["name"])}</b><span class="rng">{rg}</span>'
                        f'<i>{e(tv["motto"])}</i></div>' for tv, rg in tier_ranges(r))
-    back = (f'<section class="page"><h2>🎁 {md(ch["name"])}</h2>'
-            '<div class="cq" style="margin-bottom:5pt">Checked once for the whole couch.</div>'
+    back = (f'<section class="page"><h2>🎁 {md(ch["name"])} {aside("Checked once for the whole couch.")}</h2>'
             f'<ul class="viol">{viol}</ul>'
             f'<div class="chaosline"><span>+{ch["points_each"]} for every box checked{counts}, max +{ch["cap"]}. '
             'It goes on every Judge\'s score.</span><span class="bonus">Chaos Bonus +<span class="boxbig"></span></span></div>'
+            f'{cringe_grid(r) if r.get("cringe_factor") else ""}'
             f'<h2>⭐ {e(nice(r["vibes"]["title"]))}</h2><div class="vibes">{vibes}</div>'
             f'<h2>🗣️ Judges\' Notes</h2><div class="notes">{notes}</div>'
             f'<h2>🏆 Canon Verdict</h2><div class="tiers">{verdicts}</div>'
-            '<div class="after"><b>After the credits:</b> one of you enters this card on the Ballot Box (it takes '
-            'two minutes), or snaps a photo and sends it to the Keeper of the Canon. Paper scores count exactly the same.</div>'
+            '<div class="after"><b>After the credits:</b> enter this card on the Ballot Box, or text the Keeper a photo. '
+            'Paper scores count exactly the same.</div>'
             f'{foot(r, "Couch Card · side 2 of 2")}</section>')
     return doc(r, "Couch Card", [front, back])
 
@@ -229,7 +284,7 @@ def cheat_sheet(r):
              f'{e(tax_rates(r)[len("Spirit "):])}, rounded. Anything else pays no tax.') if tax else ""
     page = (f'<section class="page">{page_top(r, "Cheat Sheet", "Print once.<br>Keep it by the popcorn.")}'
             f'<div class="guide">{guide_line(r)}</div>'
-            f'<div class="cats">{cats}</div>'
+            f'<div class="cats">{cats}{cringe_block(r) if r.get("cringe_factor") else ""}</div>'
             '<div class="howto">'
             f'<div><b>Final Score</b> = all {len(r["categories"])} categories added up (max {t["base_max"]}) + the couch\'s '
             f'Chaos Bonus (max +{t["chaos_max"]}).{taxed} Max {t["final_max"]}.</div>'
@@ -242,7 +297,10 @@ def render(html_doc, out, chrome=None):
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
         b = p.chromium.launch(**({"executable_path": chrome} if chrome else {}), args=["--no-sandbox"])
-        page = b.new_page()
+        # Lay the page out at the printed width (Letter minus its margins), so the overflow check below
+        # sees the same line wraps as the PDF. At screen width, text wraps less and an overflow can slip by.
+        page = b.new_page(viewport={"width": PRINT_WIDTH_PX, "height": 1000})
+        page.emulate_media(media="print")
         page.set_content(html_doc, wait_until="load")
         page.evaluate("document.fonts.ready")
         over = page.evaluate("[...document.querySelectorAll('section.page')].filter(s => s.scrollHeight > s.clientHeight + 1).length")

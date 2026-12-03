@@ -25,6 +25,7 @@ CHANGELOG = ROOT / "CHANGELOG.md"
 OUT_MD = ROOT / "rubric" / "RUBRIC.md"
 OUT_JSON = ROOT / "rubric" / "rubric.json"
 PRINTABLES = ROOT / "printables"
+REACTIONS = ("corrosive", "cozy")  # the Cringe Factor's two directions, as each level names them
 
 
 class RubricError(Exception):
@@ -81,6 +82,26 @@ def validate(rubric):
                 problems.append(f"the Tinsel Tax has a rate for {s}, which isn't on the {scale['min']}–{scale['max']} scale")
         if scale["max"] in taxed:
             problems.append(f"a {scale['max']} can't be taxed, or nobody could reach the max score")
+
+    cf = rubric.get("cringe_factor")
+    if cf:
+        levels = [lvl["level"] for lvl in cf["levels"]]
+        if levels != list(range(len(levels))):
+            problems.append("the Cringe Factor's levels must run 0, 1, 2… in order, with no gaps")
+        dirs = [d["id"] for d in cf["directions"]]
+        if sorted(dirs) != list(REACTIONS):
+            problems.append(f"the Cringe Factor's directions must be {' and '.join(REACTIONS)}")
+        unique("Cringe Factor direction", dirs + [cf["split"]["id"]])
+        for lvl in cf["levels"]:
+            named = [d for d in REACTIONS if d in lvl]
+            if lvl["level"] == 0 and named:
+                problems.append("Cringe Factor level 0 means nobody flinched, so it can't go either way")
+            if lvl["level"] > 0 and len(named) != len(REACTIONS):
+                problems.append(f"Cringe Factor level {lvl['level']} needs a reaction for both "
+                                f"{' and '.join(REACTIONS)}")
+        for t in cf["trophies"]:
+            if t["direction"] not in dirs:
+                problems.append(f"{t['name']} goes to '{t['direction']}', which isn't a Cringe Factor direction")
 
     final_max = totals(rubric)["final_max"]
     mins = [v["min"] for v in rubric["verdicts"]]
@@ -145,6 +166,44 @@ def tax_lines(rubric):
     out += [f"| {r['score']} | ×{r['multiplier']:g} |" for r in sorted(tax["rates"], key=lambda r: r["score"])]
     out += [f"| {tax_free(rubric)} | No tax |", "",
             "Round to the nearest whole point (.5 rounds up), then find your verdict.", ""]
+    return out
+
+
+def cringe_lines(rubric):
+    """The Cringe Factor section of RUBRIC.md."""
+    cf = rubric["cringe_factor"]
+    dirs = {d["id"]: d for d in cf["directions"]}
+    cz, co, sp = dirs["cozy"], dirs["corrosive"], cf["split"]
+    box = "☐"
+
+    def reaction(r):
+        return f"**{r['name']}:** {r['detail']}" if r else ""
+
+    out = [f"## {cf['emoji']} {cf['name']} *(once per couch, live)*", "",
+           f"*{cf['motto']}*", "",
+           f"{cf['prompt']} No points: it never moves a score.", "",
+           f"| CF | The reaction | {cz['emoji']} {cz['name']} | {co['emoji']} {co['name']} |",
+           "| :-: | :-- | :-- | :-- |"]
+    for lvl in cf["levels"]:
+        out.append(f"| {lvl['level']} | **{lvl['name']}:** {lvl['detail']} | "
+                   f"{reaction(lvl.get('cozy'))} | {reaction(lvl.get('corrosive'))} |")
+    top = cf["levels"][-1]["level"]
+    out += ["",
+            f"- {cz['emoji']} **{cz['name']}:** {cz['detail']}",
+            f"- {co['emoji']} **{co['name']}:** {co['detail']}",
+            f"- {sp['emoji']} **{sp['name']}:** {sp['detail']}",
+            "",
+            f"*{cf['tiebreaker']}*",
+            "",
+            f"**Tonight's peak:** CF-___ (0–{top}) {box} {cz['emoji']} {cz['name']} {box} {co['emoji']} {co['name']} "
+            f"{box} {sp['emoji']} {sp['name']}  ",
+            f"*Write it like CF-4{co['emoji']}.*",
+            ""]
+    if cf["trophies"]:
+        out += ["**Leaderboard trophies:** " + " · ".join(f"{t['emoji']} **{t['name']}**, {t['detail'][0].lower()}"
+                                                       f"{t['detail'][1:].rstrip('.')}" for t in cf["trophies"])
+                + f". A {sp['emoji']} {sp['name']} counts for both, but a clean {cz['emoji']} or {co['emoji']} "
+                  "wins a tie at the same level.", ""]
     return out
 
 
@@ -214,6 +273,8 @@ def render_md(rubric):
         w("")
     w(f"**Chaos Bonus (0–{chaos['cap']}):** _____")
     w("")
+    if rubric.get("cringe_factor"):
+        out.extend(cringe_lines(rubric))
     for n in rubric["judge_notes"]:
         w(f"## {n['emoji']} {n['name']} *(each Judge)*")
         w("")
