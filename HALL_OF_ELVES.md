@@ -4,6 +4,7 @@ Everyone who shaped the rubric, whichever door their idea came through. First na
 
 | Version | What changed | Proposed by |
 | :-- | :-- | :-- |
+| 7.1.0 | The Cringe Factor, 🧸 Cozy vs. ☢️ Corrosive, and the Hostage Award (invented mid-*Guarding Stars*, during a Hostage Look) | John & Christina |
 | 7.0.1 | Gave the Tinsel Tax a 🎄 (the 🧾 was a receipt, and nobody could tell) | John |
 | 7.0.0 | The Tinsel Tax: a movie with no Christmas in it can't take the Christmas crown (caught the night *Champagne Problems* did exactly that) | Christina (the catch), John & Christina (the tax) |
 | 6.1.2 | Punched up the small-town violation: the locals need the city girl to explain Wi-Fi | John & Christina |

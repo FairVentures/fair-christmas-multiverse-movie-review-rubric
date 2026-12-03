@@ -7,7 +7,7 @@ Infinite Hallmark violations.
 This repository contains the canonical scoring system used to review,
 roast, and lovingly catalog Christmas movies across the **Fair Christmas Multiverse™**.
 
-**Current version: [v7.0.1 · The Champagne Problems Act](rubric/RUBRIC.md)**
+**Current version: [v7.1.0 · The Champagne Problems Act](rubric/RUBRIC.md)**
 
 ## How to play 🛋️
 1. Pick a Christmas movie. The worse the title, the better.
@@ -40,6 +40,7 @@ MINOR when something gets added, PATCH for words and polish. Details in [CONTRIB
 This project does not punish movies for being bad.
 It punishes them for being boring about it.
 And it taxes them for forgetting it's Christmas.
+And it notices when you're held hostage.
 
 Chaos is a feature.
 Rewatchability is sacred.

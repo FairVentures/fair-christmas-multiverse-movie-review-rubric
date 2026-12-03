@@ -5,7 +5,7 @@
 # That rebuilds rubric/RUBRIC.md and rubric/rubric.json. CI fails if you forget.
 # Version rules (SemVer) live in CONTRIBUTING.md.
 
-version: 7.0.1
+version: 7.1.0
 edition: The Champagne Problems Act
 title: THE Official Watch-A-Long Rubric
 tagline: One Movie. Two Opinions. No Survivors.
@@ -217,6 +217,73 @@ tinsel_tax:
       multiplier: 0.7
     - score: 3
       multiplier: 0.8
+
+# Logged live, once per couch, while the movie plays. Rated by what your body does.
+# Every time the couch cringes, mark how bad it was and which way it went. The night's
+# highest level is the movie's rating. If that peak went both ways, it's a Split Couch.
+# No points: the Cringe Factor never moves a score. It does decide the two trophies below,
+# which the Ledger's Referee hands out on the Leaderboard.
+cringe_factor:
+  emoji: "🫣"
+  name: THE CRINGE FACTOR
+  motto: Rated by what your body does, not what your brain thinks.
+  prompt: Every time the couch cringes, mark how bad and which way. The night's peak is the movie's rating.
+  scope: viewing
+  # Level 0 has no direction. Every other level names its reaction both ways.
+  levels:
+    - level: 0
+      name: Clean
+      detail: Nobody flinched.
+    - level: 1
+      name: Mild Wince
+      detail: One line lands with a thud.
+      cozy: { name: Fond Wince, detail: "“Aww, no.”" }
+      corrosive: { name: Eye Roll, detail: "“Oh, come on.”" }
+    - level: 2
+      name: Couch Shift
+      detail: Somebody moves for no reason.
+      cozy: { name: Pillow Clutch, detail: You grab something soft. }
+      corrosive: { name: Phone Check, detail: You start scrolling. }
+    - level: 3
+      name: Finger Peek
+      detail: Watching through your fingers.
+      cozy: { name: Giggle Peek, detail: Laughing through your fingers. }
+      corrosive: { name: Pained Squint, detail: Suffering through your fingers. }
+    - level: 4
+      name: The Look
+      detail: You turn and look at each other. Nobody speaks.
+      cozy: { name: The Grin, detail: You look at each other and crack up. }
+      corrosive: { name: The Hostage Look, detail: Dead eyes. Then you check how much is left. }
+    - level: 5
+      name: Evacuation
+      detail: Somebody suddenly “needs a snack.”
+      cozy: { name: Rewind It, detail: So bad you watch it again. }
+      corrosive: { name: Pull the Plug, detail: You turn it off for good. }
+  directions:
+    - id: cozy
+      emoji: "🧸"
+      name: Cozy
+      detail: We're loving how bad it is.
+    - id: corrosive
+      emoji: "☢️"
+      name: Corrosive
+      detail: We are suffering.
+  split:
+    id: split
+    emoji: "🫤"
+    name: Split Couch
+    detail: The night's peak went both ways. One of us is grinning; one of us has dead eyes.
+  tiebreaker: "Can't tell which way? Would we make friends watch this just to see their faces? Yes: Cozy. Only as a warning: Corrosive."
+  # Leaderboard trophies. A Split Couch counts for both, but a clean 🧸 or ☢️ wins a tie at the same level.
+  trophies:
+    - direction: corrosive
+      emoji: "🫣"
+      name: The Hostage Award
+      detail: The worst ☢️ peak of any Viewing.
+    - direction: cozy
+      emoji: "🧸"
+      name: Coziest Cringe
+      detail: The biggest 🧸 peak of any Viewing.
 
 # Each Judge writes their own.
 judge_notes:
