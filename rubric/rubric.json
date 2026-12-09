@@ -1,5 +1,5 @@
 {
-  "version": "7.1.0",
+  "version": "7.2.0",
   "edition": "The Champagne Problems Act",
   "title": "THE Official Watch-A-Long Rubric",
   "tagline": "One Movie. Two Opinions. No Survivors.",
@@ -208,7 +208,7 @@
       },
       {
         "id": "fake_snow",
-        "text": "Fake snow budget was clearly $14"
+        "text": "Fake snow budget was clearly $14 (foam, fluff, or a white blanket)"
       },
       {
         "id": "actor_deserved_better",
@@ -440,7 +440,9 @@
         "multiple": true,
         "options": [
           "Gold Filter",
+          "Blue Filter",
           "Face Softening",
+          "CGI Snowfall",
           "Unfiltered"
         ]
       },

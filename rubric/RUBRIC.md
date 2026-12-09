@@ -1,6 +1,6 @@
 # 🎄 THE Official Watch-A-Long Rubric
 
-**v7.1.0 · The Champagne Problems Act**
+**v7.2.0 · The Champagne Problems Act**
 
 *One Movie. Two Opinions. No Survivors.*
 
@@ -142,7 +142,7 @@
 *(Each check = +1 Chaos Point, max +5. One count per couch, added to every Judge's score.)*
 
 ☐ Big-city job abandoned for Christmas  
-☐ Fake snow budget was clearly $14  
+☐ Fake snow budget was clearly $14 (foam, fluff, or a white blanket)  
 ☐ One actor deserved **significantly** better  
 ☐ A Christmas miracle solved everything  
 ☐ Career pivot with zero consequences  
@@ -203,7 +203,7 @@ Every time the couch cringes, mark how bad and which way. The night's peak is th
 ☐ Low ☐ Medium ☐ Same Town As Last Movie
 
 **Filter Check** *(pick any)*  
-☐ Gold Filter ☐ Face Softening ☐ Unfiltered
+☐ Gold Filter ☐ Blue Filter ☐ Face Softening ☐ CGI Snowfall ☐ Unfiltered
 
 **Who Were We Laughing At?**  
 ☐ The Jokes ☐ The Movie ☐ Both ☐ Nobody

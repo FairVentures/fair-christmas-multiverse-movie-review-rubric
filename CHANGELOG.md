@@ -7,6 +7,27 @@ The rubric uses [Semantic Versioning](https://semver.org/) from v6.0.0 on (the r
 with their closest SemVer number. Their dates come from file timestamps, the 2025 score log, and the
 paper scorecards from the 2025 season (the first date each version shows up on one).
 
+## [7.2.0] - 2026-12-09 · Snow Job
+
+Some movie snow comes out of a foam machine. Some comes out of a render farm. Some movies are lit like the inside of
+a freezer. Christina noticed the Filter Check had no box for either of the last two, and the Ballot Box got the boxes
+first. Now the rubric has them too.
+
+### Added
+- **Two new Filter Check options:** **Blue Filter** and **CGI Snowfall**. The Filter Check is still pick-any, and
+  now reads: Gold Filter, Blue Filter, Face Softening, CGI Snowfall, Unfiltered.
+- Fresh printables (the Couch Card and the Cheat Sheet) with the new boxes.
+
+### Changed
+- **The Fake Snow violation** now spells out the props it's about: *Fake snow budget was clearly $14 (foam, fluff,
+  or a white blanket).* Snow that was clearly rendered has its own box in the Filter Check now.
+- **The back of the Couch Card** made room for the new boxes: the Filter Check gets a row of its own (so *Who Were
+  We Laughing At?* moves up beside Town Reuse), and the violations sit a touch closer together.
+
+### Why it's a MINOR
+- New Vibes options are worth no points, and the Fake Snow wording keeps its meaning. Every score, tax and verdict
+  stays exactly where it was, so every ballot still compares.
+
 ## [7.1.0] - 2026-12-02 · The Hostage Look
 
 Halfway through *Guarding Stars*, John & Christina turned and looked at each other with dead eyes, and realized
