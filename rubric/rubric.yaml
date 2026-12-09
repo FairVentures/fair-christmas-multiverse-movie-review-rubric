@@ -5,7 +5,7 @@
 # That rebuilds rubric/RUBRIC.md and rubric/rubric.json. CI fails if you forget.
 # Version rules (SemVer) live in CONTRIBUTING.md.
 
-version: 7.1.0
+version: 7.2.0
 edition: The Champagne Problems Act
 title: THE Official Watch-A-Long Rubric
 tagline: One Movie. Two Opinions. No Survivors.
@@ -172,7 +172,7 @@ chaos:
     - id: big_city_job
       text: Big-city job abandoned for Christmas
     - id: fake_snow
-      text: Fake snow budget was clearly $14
+      text: Fake snow budget was clearly $14 (foam, fluff, or a white blanket)
     - id: actor_deserved_better
       text: One actor deserved **significantly** better
     - id: christmas_miracle
@@ -315,7 +315,7 @@ vibes:
     - id: filter_check
       question: Filter Check
       multiple: true
-      options: ["Gold Filter", "Face Softening", "Unfiltered"]
+      options: ["Gold Filter", "Blue Filter", "Face Softening", "CGI Snowfall", "Unfiltered"]
     - id: laughing_at
       question: Who Were We Laughing At?
       multiple: false
