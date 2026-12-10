@@ -5,10 +5,16 @@
 # That rebuilds rubric/RUBRIC.md and rubric/rubric.json. CI fails if you forget.
 # Version rules (SemVer) live in CONTRIBUTING.md.
 
-version: 7.2.0
+version: 7.2.1
 edition: The Champagne Problems Act
 title: THE Official Watch-A-Long Rubric
 tagline: One Movie. Two Opinions. No Survivors.
+
+# What this rubric is for. Shown at the top of RUBRIC.md.
+scope: >-
+  "B" Christmas movies, the made-for-TV and streaming kind (Hallmark, Lifetime, Netflix and friends).
+  Big-screen classics like *Elf*, *Christmas Vacation* and *Miracle on 34th Street* are too good to score here.
+  Watch them, love them, and leave the pencil down.
 
 # Filled in once per couch (one Viewing = one crew, one movie, one night).
 movie_info:

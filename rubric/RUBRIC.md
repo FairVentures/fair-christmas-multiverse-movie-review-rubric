@@ -1,8 +1,10 @@
 # 🎄 THE Official Watch-A-Long Rubric
 
-**v7.2.0 · The Champagne Problems Act**
+**v7.2.1 · The Champagne Problems Act**
 
 *One Movie. Two Opinions. No Survivors.*
+
+🎬 **What we score:** "B" Christmas movies, the made-for-TV and streaming kind (Hallmark, Lifetime, Netflix and friends). Big-screen classics like *Elf*, *Christmas Vacation* and *Miracle on 34th Street* are too good to score here. Watch them, love them, and leave the pencil down.
 
 > This file is built from [`rubric.yaml`](rubric.yaml). To change the rubric, edit that file and run `python scripts/build_rubric.py`. See [CONTRIBUTING.md](../CONTRIBUTING.md).
 
