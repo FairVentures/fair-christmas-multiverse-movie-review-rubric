@@ -7,6 +7,21 @@ The rubric uses [Semantic Versioning](https://semver.org/) from v6.0.0 on (the r
 with their closest SemVer number. Their dates come from file timestamps, the 2025 score log, and the
 paper scorecards from the 2025 season (the first date each version shows up on one).
 
+## [7.2.1] - 2026-12-09 · The Elf Exemption
+
+The Fairs bailed on *Fall Into Winter* and put on *Elf* instead. Halfway through the first syrup-on-spaghetti
+scene, the Keeper ruled: *Elf* is a wonderful Christmas classic, and this rubric is for "B" movies. Nobody should
+be grading Buddy on Hallmark Multiverse Violations™.
+
+### Added
+- **What we score**, right under the tagline: "B" Christmas movies, the made-for-TV and streaming kind. Big-screen
+  classics like *Elf*, *Christmas Vacation* and *Miracle on 34th Street* are too good to score here.
+- Fresh printables (the Couch Card and the Cheat Sheet), same layout, new version in the footer.
+
+### Why it's a PATCH
+- Only words were added. No category, violation, tax or verdict moved, so every score compares directly.
+- The Ballot Box's movie search follows the same rule: those classics are off its list.
+
 ## [7.2.0] - 2026-12-09 · Snow Job
 
 Some movie snow comes out of a foam machine. Some comes out of a render farm. Some movies are lit like the inside of

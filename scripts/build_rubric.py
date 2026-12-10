@@ -221,6 +221,9 @@ def render_md(rubric):
     w("")
     w(f"*{rubric['tagline']}*")
     w("")
+    if rubric.get("scope"):
+        w(f"🎬 **What we score:** {rubric['scope']}")
+        w("")
     w("> This file is built from [`rubric.yaml`](rubric.yaml). To change the rubric, edit that file and run "
       "`python scripts/build_rubric.py`. See [CONTRIBUTING.md](../CONTRIBUTING.md).")
     w("")

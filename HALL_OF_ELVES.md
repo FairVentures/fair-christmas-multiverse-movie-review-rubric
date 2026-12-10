@@ -4,6 +4,7 @@ Everyone who shaped the rubric, whichever door their idea came through. First na
 
 | Version | What changed | Proposed by |
 | :-- | :-- | :-- |
+| 7.2.1 | What we score: "B" movies only, so big-screen classics like *Elf* stay off the scorecard (ruled mid-*Elf*, after bailing on *Fall Into Winter*) | John |
 | 7.2.0 | Blue Filter and CGI Snowfall in the Filter Check, so snow from a render farm finally gets its own box | Christina |
 | 7.1.0 | The Cringe Factor, 🧸 Cozy vs. ☢️ Corrosive, and the Hostage Award (invented mid-*Guarding Stars*, during a Hostage Look) | John & Christina |
 | 7.0.1 | Gave the Tinsel Tax a 🎄 (the 🧾 was a receipt, and nobody could tell) | John |

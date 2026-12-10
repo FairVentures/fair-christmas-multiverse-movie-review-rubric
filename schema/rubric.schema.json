@@ -31,6 +31,7 @@
     "edition": { "$ref": "#/$defs/text" },
     "title": { "$ref": "#/$defs/text" },
     "tagline": { "$ref": "#/$defs/text" },
+    "scope": { "$ref": "#/$defs/text" },
     "movie_info": {
       "type": "object",
       "additionalProperties": false,
