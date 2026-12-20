@@ -4,6 +4,7 @@ Everyone who shaped the rubric, whichever door their idea came through. First na
 
 | Version | What changed | Proposed by |
 | :-- | :-- | :-- |
+| 7.2.2 | Gave Hot Takes a 🔥, because a take said mid-movie is hot | John |
 | 7.2.1 | What we score: "B" movies only, so big-screen classics like *Elf* stay off the scorecard (ruled mid-*Elf*, after bailing on *Fall Into Winter*) | John |
 | 7.2.0 | Blue Filter and CGI Snowfall in the Filter Check, so snow from a render farm finally gets its own box | Christina |
 | 7.1.0 | The Cringe Factor, 🧸 Cozy vs. ☢️ Corrosive, and the Hostage Award (invented mid-*Guarding Stars*, during a Hostage Look) | John & Christina |
@@ -24,6 +25,7 @@ Ideas that made the Ballot Box better to use on the couch.
 
 | Date | What changed | Idea from |
 | :-- | :-- | :-- |
+| 2026-12-20 | 🔥 Hot Takes said live, as they happen, not saved for the credits | John |
 | 2026-11-30 | The three-act Ballot Box: 🎟️ Pre-Show, 🍿 Live, 🎞️ Credits | John |
 
 *Got an idea? There's a 💡 box for that.* 🛋️
