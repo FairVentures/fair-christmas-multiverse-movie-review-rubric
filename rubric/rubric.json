@@ -1,5 +1,5 @@
 {
-  "version": "7.2.1",
+  "version": "7.2.2",
   "edition": "The Champagne Problems Act",
   "title": "THE Official Watch-A-Long Rubric",
   "tagline": "One Movie. Two Opinions. No Survivors.",
@@ -395,7 +395,7 @@
     },
     {
       "id": "hot_take",
-      "emoji": "📝",
+      "emoji": "🔥",
       "name": "HOT TAKES",
       "prompt": "Rants, praise, grudges, conspiracy theories."
     }

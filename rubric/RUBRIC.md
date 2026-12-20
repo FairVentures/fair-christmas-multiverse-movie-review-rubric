@@ -1,6 +1,6 @@
 # 🎄 THE Official Watch-A-Long Rubric
 
-**v7.2.1 · The Champagne Problems Act**
+**v7.2.2 · The Champagne Problems Act**
 
 *One Movie. Two Opinions. No Survivors.*
 
@@ -189,7 +189,7 @@ Every time the couch cringes, mark how bad and which way. The night's peak is th
 
 *One sentence. No context. No mercy.*
 
-## 📝 HOT TAKES *(each Judge)*
+## 🔥 HOT TAKES *(each Judge)*
 
 *Rants, praise, grudges, conspiracy theories.*
 
