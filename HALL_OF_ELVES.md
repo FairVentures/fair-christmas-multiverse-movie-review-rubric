@@ -4,6 +4,7 @@ Everyone who shaped the rubric, whichever door their idea came through. First na
 
 | Version | What changed | Proposed by |
 | :-- | :-- | :-- |
+| 7.3.0 | The parent who's ruining Christmas joins the violations, with no mom-or-dad favoritism | Julie & Jade |
 | 7.2.2 | Gave Hot Takes a 🔥, because a take said mid-movie is hot | John |
 | 7.2.1 | What we score: "B" movies only, so big-screen classics like *Elf* stay off the scorecard (ruled mid-*Elf*, after bailing on *Fall Into Winter*) | John |
 | 7.2.0 | Blue Filter and CGI Snowfall in the Filter Check, so snow from a render farm finally gets its own box | Christina |

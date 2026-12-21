@@ -5,7 +5,7 @@
 # That rebuilds rubric/RUBRIC.md and rubric/rubric.json. CI fails if you forget.
 # Version rules (SemVer) live in CONTRIBUTING.md.
 
-version: 7.2.2
+version: 7.3.0
 edition: The Champagne Problems Act
 title: THE Official Watch-A-Long Rubric
 tagline: One Movie. Two Opinions. No Survivors.
@@ -195,6 +195,8 @@ chaos:
       text: Child delivers wisdom like a 900-year-old monk
     - id: small_town_dopes
       text: The locals need the city girl to explain Wi-Fi
+    - id: parent_roasted
+      text: A parent's whole personality is ruining Christmas
   write_in:
     enabled: true
     label: "Tonight's Violation (write-in)"
