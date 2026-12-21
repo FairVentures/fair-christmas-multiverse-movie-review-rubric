@@ -101,7 +101,7 @@ tr.tot td.cat { font-size:9.5pt; }
 ul.viol { list-style:none; padding:0; margin:0; columns:2; column-gap:14pt; }
 ul.viol li { display:flex; align-items:flex-start; margin:0 0 3pt; break-inside:avoid; font-size:9.3pt; }
 ul.viol li .box { margin-top:1.5pt; }
-ul.viol li.wi { column-span:all; margin-top:2pt; }
+ul.viol li.wi.wide { column-span:all; margin-top:2pt; }
 .chaosline { display:flex; justify-content:space-between; align-items:center; background:#fdf4dc; border-radius:4pt; padding:4pt 8pt; margin:3pt 0 5pt; font-size:9.3pt; }
 .bonus { font-family:Shrikhand, serif; color:#0f3d2e; font-size:12pt; white-space:nowrap; }
 .bonus .boxbig { display:inline-block; width:0.5in; height:0.3in; border:1pt solid #1d2a24; border-radius:3pt; vertical-align:middle; margin-left:4pt; background:#fff; }
@@ -247,7 +247,10 @@ def couch_card(r):
 
     viol = "".join(f'<li><i class="box"></i><span>{md(x["text"])}</span></li>' for x in ch["violations"])
     if ch["write_in"]["enabled"]:
-        viol += (f'<li class="wi"><i class="box"></i><span style="display:flex;flex:1;gap:4pt">'
+        # An odd number of violations leaves an empty slot at the bottom of the second column: the write-in
+        # takes it. With an even number, it gets a row of its own across both columns.
+        wide = " wide" if len(ch["violations"]) % 2 == 0 else ""
+        viol += (f'<li class="wi{wide}"><i class="box"></i><span style="display:flex;flex:1;gap:4pt">'
                  f'{e(ch["write_in"]["label"])}: <span class="line"></span></span></li>')
     counts = " (the write-in counts too)" if ch["write_in"]["enabled"] and ch["write_in"]["counts_toward_chaos"] else ""
     # A question with more than 4 options gets a full-width row so its boxes stay on one line. The grid packs

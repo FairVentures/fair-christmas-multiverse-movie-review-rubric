@@ -7,6 +7,24 @@ The rubric uses [Semantic Versioning](https://semver.org/) from v6.0.0 on (the r
 with their closest SemVer number. Their dates come from file timestamps, the 2025 score log, and the
 paper scorecards from the 2025 season (the first date each version shows up on one).
 
+## [7.3.0] - 2026-12-21 · Parental Guidance Suggested
+
+Every "B" Christmas movie needs a villain, and too often the script hands the job to somebody's parent. They hate the
+small town, the big-city fiancé, the cookie contest, and joy itself, right up until the third act hug. Julie and Jade
+wanted a box for it, one that lands on moms and dads alike.
+
+### Added
+- **The 11th Hallmark Multiverse Violation™:** *A parent's whole personality is ruining Christmas.* (`parent_roasted`)
+- Fresh printables (the Couch Card and the Cheat Sheet) with the new box.
+
+### Changed
+- **The back of the Couch Card:** with 11 violations, Tonight's Violation (write-in) slides into the open spot at
+  the bottom of the second column, so everything still fits on one side.
+
+### Why it's a MINOR
+- A new violation is worth +1 like the rest, and the Chaos Bonus is still capped at +5. Old ballots keep every point
+  they earned, so every score, tax and verdict still compares.
+
 ## [7.2.2] - 2026-12-20 · Hot Takes Catch Fire
 
 Hot Takes moved to the Live act: on fairxmas.com and in the Ballot Box, the couch says them while the movie plays,

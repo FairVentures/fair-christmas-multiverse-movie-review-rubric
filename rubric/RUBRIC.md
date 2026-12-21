@@ -1,6 +1,6 @@
 # 🎄 THE Official Watch-A-Long Rubric
 
-**v7.2.2 · The Champagne Problems Act**
+**v7.3.0 · The Champagne Problems Act**
 
 *One Movie. Two Opinions. No Survivors.*
 
@@ -153,6 +153,7 @@
 ☐ Someone says “I forgot what really matters”  
 ☐ Child delivers wisdom like a 900-year-old monk  
 ☐ The locals need the city girl to explain Wi-Fi  
+☐ A parent's whole personality is ruining Christmas  
 ☐ **Tonight's Violation (write-in):** ______________________________ (+1)
 
 *Once 3 different Judges have written in the same violation, it joins the official list.*
